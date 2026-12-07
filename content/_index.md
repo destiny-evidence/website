@@ -77,6 +77,8 @@ Since this project was agreed, Wellcome have announced a new intent to fund an [
 That announcement is separate from this project.
 In DESTINY we strive to make valuable contributions to the evidence infrastructure and welcome opportunities to integrate our work with new initiatives supported through this announcement.
 
+A summary of our early thinking on decentralised, open source, open science approaches to sharing of evidence data is [here](files/EvidenceDataSystem_2025June.pdf).
+
 <div class="institutions mb-5">
   {{< inst src="img/inst/pik.png" name="MCC@PIK" href="https://www.pik-potsdam.de/" proc="resize 150x" >}}
   {{< inst src="img/inst/ucl.jpg" name="EPPI@UCL" href="https://eppi.ioe.ac.uk/" proc="resize 100x" >}}
@@ -92,6 +94,9 @@ In DESTINY we strive to make valuable contributions to the evidence infrastructu
   {{< member src="img/people/jm.jpg" pi="yes" name="Jan Minx" inst="PIK" >}}
   {{< member src="img/people/mc.jpg" pi="yes" name="Max Callaghan" inst="PIK" >}}
   {{< member src="img/people/dd.jpg" name="Diana Danilenko" inst="PIK" >}}
+  {{< member src="img/people/ig.jpg" name="Ishita Gopal" inst="PIK" >}}
+  {{< member src="img/people/sm.jpg" name="Shona McCulloch" inst="PIK" >}}
+  {{< member src="img/people/mim.jpg" name="Maria-Inti Metzendorf" inst="PIK" >}}
   {{< member src="img/people/kps.jpg" name="Kristina Peselyte-Schneider" inst="PIK" >}}
   {{< member src="img/people/tr.jpg" name="Tim Repke" inst="PIK" >}}
   
