@@ -1,0 +1,25 @@
+---
+import BaseLayout from '/src/layouts/BaseLayout.astro';
+import PeopleGrid from '/src/components/PeopleGrid.astro';
+import PeopleTable from '/src/components/PeopleTable.astro';
+import PublicationList from '/src/components/PublicationList.astro';
+import rawBody from '/src/mirror/pages/journal-articles.html?raw';
+const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+const title = 'Journal articles';
+const SLOTS: Record<string, [any, Record<string, string>]> = {
+    'PUBLICATIONS': [PublicationList, {}],
+};
+const segments = body.split(/{{SLOT:([A-Z_]+)}}/);
+---
+
+<BaseLayout title={title}>
+  {segments.map((seg, i) => {
+    if (i % 2) {
+      const entry = SLOTS[seg];
+      if (!entry) return null;
+      const [Comp, props] = entry;
+      return <Comp {...props} />;
+    }
+    return <Fragment set:html={seg} />;
+  })}
+</BaseLayout>

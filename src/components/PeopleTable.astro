@@ -1,0 +1,38 @@
+---
+/**
+ * Name/organisation table for synced people (e.g. advisory board).
+ * Data: src/data/people.json (synced from Airtable).
+ */
+import people from '../data/people.json';
+
+interface Props {
+  tag?: string;
+  tags?: string[];
+}
+
+const { tag, tags = [] } = Astro.props;
+const wanted = [...(tag ? [tag] : []), ...tags].map((t) => String(t).toLowerCase());
+
+const filtered = wanted.length
+  ? people.filter((p) => (p.tags || []).some((t) => wanted.includes(String(t).toLowerCase())))
+  : people;
+---
+
+<table class="affiliation-table" role="table">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Name</th>
+      <th scope="col" role="columnheader">Organisation</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {
+      filtered.map((person) => (
+        <tr role="row">
+          <td role="cell">{person.name}</td>
+          <td role="cell">{person.organization}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

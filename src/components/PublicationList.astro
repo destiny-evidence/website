@@ -1,0 +1,49 @@
+---
+/**
+ * Publication list — data synced from Airtable
+ * (scripts/sync-airtable.mjs -> src/data/publications.json).
+ */
+import publications from '../data/publications.json';
+
+interface Props {
+  tag?: string;
+  type?: string;
+  heading?: string;
+  emptyText?: string;
+}
+
+const { tag, type, heading, emptyText = 'No publications match this filter yet.' } = Astro.props;
+
+const filtered = publications.filter((pub) => {
+  const okTag = !tag || (pub.tags || []).some((t) => String(t).toLowerCase() === tag.toLowerCase());
+  const okType = !type || String(pub.type || '').toLowerCase() === type.toLowerCase();
+  return okTag && okType;
+});
+---
+
+{heading && <h2>{heading}</h2>}
+
+{
+  filtered.length === 0 ? (
+    <p>{emptyText}</p>
+  ) : (
+    <ul class="pub-list">
+      {filtered.map((pub) => (
+        <li class="pub-item">
+          <p class="pub-item__title">
+            {pub.url ? (
+              <a href={pub.url} target="_blank" rel="noopener">{pub.title}</a>
+            ) : (
+              pub.title
+            )}
+          </p>
+          <p class="pub-item__meta">
+            {pub.authors}
+            {pub.year ? ` (${pub.year})` : ''}. {pub.venue}
+            {pub.type ? ` — ${pub.type}` : ''}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}

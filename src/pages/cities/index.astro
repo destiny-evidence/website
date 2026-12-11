@@ -1,0 +1,10 @@
+---
+import BaseLayout from '/src/layouts/BaseLayout.astro';
+import rawBody from '/src/mirror/pages/cities.html?raw';
+const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+const title = 'Living evidence map & synthesis of climate-related health impacts in cities';
+---
+
+<BaseLayout title={title}>
+  <Fragment set:html={body} />
+</BaseLayout>

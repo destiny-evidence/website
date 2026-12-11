@@ -1,0 +1,10 @@
+---
+import BaseLayout from '/src/layouts/BaseLayout.astro';
+import rawBody from '/src/mirror/pages/evidence.html?raw';
+const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+const title = 'Climate and health impact cases';
+---
+
+<BaseLayout title={title}>
+  <Fragment set:html={body} />
+</BaseLayout>

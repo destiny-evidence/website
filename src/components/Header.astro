@@ -1,0 +1,231 @@
+---
+import menu from '../data/menu.json';
+
+const current = Astro.url.pathname.replace(/\/index$/, '/').replace(/\/$/, '') || '/';
+function isCurrent(href: string) {
+  const path = href.replace(/\/$/, '') || '/';
+  return current === path || (path !== '/' && current.startsWith(path + '/'));
+}
+function itemClass(item: { href: string; children?: unknown[] }) {
+  return [
+    isCurrent(item.href) ? 'current-menu-item' : '',
+    item.children?.length ? 'menu-item-has-children' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+const logo = '/wp-content/uploads/2026/07/DESTINY_Main-Logo_Blue-GreenDotsMEDIUM.png';
+const caret = '<svg viewBox="0 0 330 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"><path d="M305.913 197.085c0 2.266-1.133 4.815-2.833 6.514L171.087 335.593c-1.7 1.7-4.249 2.832-6.515 2.832s-4.815-1.133-6.515-2.832L26.064 203.599c-1.7-1.7-2.832-4.248-2.832-6.514s1.132-4.816 2.832-6.515l14.162-14.163c1.7-1.699 3.966-2.832 6.515-2.832 2.266 0 4.815 1.133 6.515 2.832l111.316 111.317 111.316-111.317c1.7-1.699 4.249-2.832 6.515-2.832s4.815 1.133 6.515 2.832l14.162 14.163c1.7 1.7 2.833 4.249 2.833 6.515z" /></svg>';
+---
+
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+<nav id="site-navigation" class="main-navigation site-header-bar sticky-nav desktop-nav" aria-label="Primary">
+  <div class="inside-navigation grid-container">
+    <div class="navigation-branding">
+      <div class="site-logo">
+        <a href="/" title="DESTINY Evidence" rel="home">
+          <img src={logo} alt="DESTINY Evidence" class="header-image is-logo-image" width="961" height="113" />
+        </a>
+      </div>
+    </div>
+    <div id="primary-menu" class="main-nav">
+      <ul class="menu">
+        {
+          menu.map((item) => (
+            <li class={itemClass(item)}>
+              <a href={item.href}>
+                {item.label}
+                {item.children?.length && (
+                  <span role="presentation" class="gp-icon icon-arrow dropdown-menu-toggle" set:html={caret} />
+                )}
+              </a>
+              {item.children?.length && (
+                <ul class="sub-menu">
+                  {item.children.map((child: { label: string; href: string }) => (
+                    <li class={isCurrent(child.href) ? 'current-menu-item' : ''}>
+                      <a href={child.href}>{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="menu-bar-items">
+      <span class="menu-bar-item">
+        <a href="#" role="button" aria-label="Open search" aria-haspopup="dialog" aria-controls="gp-search" data-search-open>
+          <span class="gp-icon icon-search">
+            <svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+              ><path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M208 48c-88.366 0-160 71.634-160 160s71.634 160 160 160 160-71.634 160-160S296.366 48 208 48zM0 208C0 93.125 93.125 0 208 0s208 93.125 208 208c0 48.741-16.765 93.566-44.843 129.024l133.826 134.018c9.366 9.379 9.355 24.575-.025 33.941-9.379 9.366-24.575 9.355-33.941-.025L337.238 370.987C301.747 399.167 256.839 416 208 416 93.125 416 0 322.875 0 208z"
+              /></svg
+            >
+          </span>
+        </a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile header -->
+<nav id="mobile-header" class="main-navigation mobile-header-navigation has-branding has-menu-bar-items">
+  <div class="inside-navigation grid-container">
+    <div class="site-logo mobile-header-logo">
+      <a href="/" title="DESTINY Evidence" rel="home">
+        <img src={logo} alt="DESTINY Evidence" class="is-logo-image" width="961" height="113" />
+      </a>
+    </div>
+    <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" data-slide-open>
+      <span class="gp-icon icon-menu-bars">
+        <svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+          ><path
+            d="M0 96c0-13.255 10.745-24 24-24h464c13.255 0 24 10.745 24 24s-10.745 24-24 24H24c-13.255 0-24-10.745-24-24zm0 160c0-13.255 10.745-24 24-24h464c13.255 0 24 10.745 24 24s-10.745 24-24 24H24c-13.255 0-24-10.745-24-24zm0 160c0-13.255 10.745-24 24-24h464c13.255 0 24 10.745 24 24s-10.745 24-24 24H24c-13.255 0-24-10.745-24-24z"
+          /></svg
+        >
+      </span><span class="mobile-menu">Menu</span>
+    </button>
+    <div class="menu-bar-items mobile-bar-items">
+      <span class="menu-bar-item">
+        <a href="#" role="button" aria-label="Open search" aria-haspopup="dialog" aria-controls="gp-search" data-search-open>
+          <span class="gp-icon icon-search">
+            <svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+              ><path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M208 48c-88.366 0-160 71.634-160 160s71.634 160 160 160 160-71.634 160-160S296.366 48 208 48zM0 208C0 93.125 93.125 0 208 0s208 93.125 208 208c0 48.741-16.765 93.566-44.843 129.024l133.826 134.018c9.366 9.379 9.355 24.575-.025 33.941-9.379 9.366-24.575 9.355-33.941-.025L337.238 370.987C301.747 399.167 256.839 416 208 416 93.125 416 0 322.875 0 208z"
+              /></svg
+            >
+          </span>
+        </a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<!-- Slideout mobile menu -->
+<nav id="generate-slideout-menu" class="main-navigation slideout-navigation" aria-label="Mobile">
+  <div class="inside-navigation grid-container">
+    <button class="slideout-exit" data-slide-close>
+      <span class="gp-icon pro-close">
+        <svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+          ><path
+            d="M71.029 71.029c9.373-9.372 24.569-9.372 33.942 0L256 222.059l151.029-151.03c9.373-9.372 24.569-9.372 33.942 0 9.372 9.373 9.372 24.569 0 33.942L289.941 256l151.03 151.029c9.372 9.373 9.372 24.569 0 33.942-9.373 9.372-24.569 9.372-33.942 0L256 289.941l-151.029 151.03c-9.373 9.372-24.569 9.372-33.942 0-9.372-9.373-9.372-24.569 0-33.942L222.059 256 71.029 104.971c-9.372-9.373-9.372-24.569 0-33.942z"
+          /></svg
+        >
+      </span>
+      <span class="screen-reader-text">Close</span>
+    </button>
+    <div class="main-nav">
+      <ul class="slideout-menu">
+        {
+          menu.map((item) => (
+            <li class={itemClass(item)}>
+              <a href={item.href}>
+                {item.label}
+                {item.children?.length && (
+                  <span class="submenu-toggle" data-submenu-toggle aria-hidden="true" set:html={caret} />
+                )}
+              </a>
+              {item.children?.length && (
+                <ul class="sub-menu">
+                  {item.children.map((child: { label: string; href: string }) => (
+                    <li class={isCurrent(child.href) ? 'current-menu-item' : ''}>
+                      <a href={child.href}>{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="slideout-overlay" data-slide-close></div>
+
+<!-- Search modal -->
+<div id="gp-search" class="gp-modal gp-search-modal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="gp-modal__overlay">
+    <div class="gp-modal__container search-modal-form">
+      <form role="search" method="get" action="/search/">
+        <div class="search-modal-fields">
+          <label class="screen-reader-text" for="search-input">Search</label>
+          <input type="search" id="search-input" class="search-field" name="s" placeholder="Search …" />
+          <button type="submit" aria-label="Search">
+            <span class="gp-icon icon-search">
+              <svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                ><path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M208 48c-88.366 0-160 71.634-160 160s71.634 160 160 160 160-71.634 160-160S296.366 48 208 48zM0 208C0 93.125 93.125 0 208 0s208 93.125 208 208c0 48.741-16.765 93.566-44.843 129.024l133.826 134.018c9.366 9.379 9.355 24.575-.025 33.941-9.379 9.366-24.575 9.355-33.941-.025L337.238 370.987C301.747 399.167 256.839 416 208 416 93.125 416 0 322.875 0 208z"
+              /></svg>
+            </span>
+          </button>
+          <button type="button" class="close-search" aria-label="Close search" data-search-close>
+            <span class="gp-icon pro-close">
+              <svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                ><path
+                d="M71.029 71.029c9.373-9.372 24.569-9.372 33.942 0L256 222.059l151.029-151.03c9.373-9.372 24.569-9.372 33.942 0 9.372 9.373 9.372 24.569 0 33.942L289.941 256l151.03 151.029c9.372 9.373 9.372 24.569 0 33.942-9.373 9.372-24.569 9.372-33.942 0L256 289.941l-151.029 151.03c-9.373 9.372-24.569 9.372-33.942 0-9.372-9.373-9.372-24.569 0-33.942L222.059 256 71.029 104.971c-9.372-9.373-9.372-24.569 0-33.942z"
+              /></svg>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile slideout
+  const openBtns = document.querySelectorAll('[data-slide-open]');
+  const closeBtns = document.querySelectorAll('[data-slide-close]');
+  for (const b of openBtns) b.addEventListener('click', () => document.body.classList.add('slide-opened'));
+  for (const b of closeBtns) b.addEventListener('click', () => document.body.classList.remove('slide-opened'));
+
+  // Slideout submenu toggles
+  for (const t of document.querySelectorAll('[data-submenu-toggle]')) {
+    t.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      t.closest('li')?.classList.toggle('open');
+    });
+  }
+
+  // Search modal
+  const modal = document.getElementById('gp-search');
+  for (const b of document.querySelectorAll('[data-search-open]')) {
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      modal?.removeAttribute('hidden');
+      modal?.querySelector<HTMLInputElement>('.search-field')?.focus();
+    });
+  }
+  for (const b of document.querySelectorAll('[data-search-close]')) {
+    b.addEventListener('click', () => modal?.setAttribute('hidden', ''));
+  }
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal || (e.target as HTMLElement).classList.contains('gp-modal__overlay')) {
+      modal.setAttribute('hidden', '');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modal?.setAttribute('hidden', '');
+      document.body.classList.remove('slide-opened');
+    }
+  });
+</script>
+
+<style>
+  .submenu-toggle {
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 6px;
+  }
+</style>

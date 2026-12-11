@@ -1,0 +1,39 @@
+---
+/**
+ * Reusable page hero (GenerateBlocks hero used across subpages).
+ * Pass a background image for the image variant, or rely on the
+ * default base-2 background. Extra inline styles can be merged via `style`.
+ */
+interface Props {
+  title: string;
+  lead?: string;
+  image?: string;
+  overlayColor?: string; // e.g. 'rgba(34,56,96,0.6)'
+  align?: 'left' | 'center';
+  style?: string;
+}
+
+const { title, lead, image, overlayColor, align = 'left', style = '' } = Astro.props;
+const heroStyle = [
+  image ? `background-image:url('${image}');background-size:cover;background-position:center` : '',
+  style,
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+<section class:list={['page-hero', { 'has-image': !!image, 'page-hero--center': align === 'center' }]} style={heroStyle}>
+  {
+    overlayColor && (
+      <div
+        style={`position:absolute;inset:0;background:${overlayColor};z-index:1`}
+        aria-hidden="true"
+      />
+    )
+  }
+  <div class="page-hero__inner">
+    <h1 class="wp-block-heading">{title}</h1>
+    {lead && <p class="hero-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

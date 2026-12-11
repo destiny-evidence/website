@@ -1,3 +1,0 @@
-{{- with resources.Get "bootstrap.js" | minify | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
-{{- end }}

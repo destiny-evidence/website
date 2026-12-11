@@ -1,0 +1,10 @@
+---
+import BaseLayout from '/src/layouts/BaseLayout.astro';
+import rawBody from '/src/mirror/pages/technical-roadmap.html?raw';
+const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+const title = 'Technical roadmap';
+---
+
+<BaseLayout title={title}>
+  <Fragment set:html={body} />
+</BaseLayout>

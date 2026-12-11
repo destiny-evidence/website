@@ -1,0 +1,10 @@
+---
+import BaseLayout from '/src/layouts/BaseLayout.astro';
+import rawBody from '/src/mirror/pages/destiny-software-readiness-taxonomy.html?raw';
+const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+const title = 'DESTINY software readiness taxonomy';
+---
+
+<BaseLayout title={title}>
+  <Fragment set:html={body} />
+</BaseLayout>

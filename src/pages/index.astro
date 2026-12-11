@@ -1,0 +1,10 @@
+---
+import BaseLayout from '/src/layouts/BaseLayout.astro';
+import rawBody from '/src/mirror/pages/index.html?raw';
+const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+const title = 'DESTINY Evidence – Making rigorous evidence synthesis faster, more efficient and more accessible, through the responsible use of AI, co-production, and open science.';
+---
+
+<BaseLayout title={title}>
+  <Fragment set:html={body} />
+</BaseLayout>

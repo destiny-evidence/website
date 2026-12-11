@@ -1,0 +1,16 @@
+{
+  "name": "destiny-evidence-astro",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "sync:airtable": "node scripts/sync-airtable.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:full": "node scripts/sync-airtable.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.1",
+    "dotenv": "^18.0.10"
+  }
+}

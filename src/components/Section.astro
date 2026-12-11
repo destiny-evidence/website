@@ -1,0 +1,21 @@
+---
+/**
+ * Full-width band with a centered inner container (GenerateBlocks
+ * gb-container equivalent). Reusable section wrapper for migrated
+ * or hand-authored content.
+ */
+interface Props {
+  title?: string;
+  background?: string;
+  style?: string;
+  align?: 'left' | 'center';
+}
+const { title, background = 'transparent', style = '', align = 'left' } = Astro.props;
+---
+
+<section class="section-band" style={`background:${background};${style}`}>
+  <div class:list={['section-inner', { 'has-text-align-center': align === 'center' }]}>
+    {title && <h2>{title}</h2>}
+    <slot />
+  </div>
+</section>

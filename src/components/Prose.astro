@@ -1,0 +1,17 @@
+---
+/**
+ * Content wrapper matching the WordPress article frame
+ * (.inside-article > .entry-content) so migrated block markup
+ * renders like the original site.
+ */
+interface Props {
+  style?: string;
+}
+const { style = '' } = Astro.props;
+---
+
+<article class="inside-article" style={style}>
+  <div class="entry-content">
+    <slot />
+  </div>
+</article>

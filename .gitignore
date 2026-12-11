@@ -1,4 +1,9 @@
-resources/
-public/
+node_modules/
+dist/
+.astro/
+.env
+.scratch/
 .idea/
-.hugo_build.lock
+public/
+data/
+src/mirror
