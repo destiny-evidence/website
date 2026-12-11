@@ -1,0 +1,6 @@
+/* Per-page overrides for .gb-media (base in generatepress.css). */
+
+.gb-media {
+  height:600px;
+  object-fit:cover;
+}

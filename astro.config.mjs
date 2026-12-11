@@ -1,4 +1,7 @@
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
+import remarkWpBlockClasses from './src/plugins/remark-wp-block-classes.mjs';
 
 // 301 redirects from the legacy flat URLs to the nested routes introduced
 // when src/pages/ was re-organised to mirror the menu hierarchy.
@@ -7,6 +10,12 @@ const r = (destination) => ({ status: 301, destination });
 export default defineConfig({
   site: 'https://destiny-evidence.org',
   output: 'static',
+  // Astro 7 defaults to the satteri markdown processor, which runs no remark
+  // plugins; opt back into unified so MDX pages get the wp-block classes.
+  markdown: {
+    processor: unified({ remarkPlugins: [remarkWpBlockClasses] }),
+  },
+  integrations: [mdx()],
   redirects: {
     '/consortium/': r('/what-we-do/consortium/'),
     '/co-creation/': r('/what-we-do/co-creation/'),

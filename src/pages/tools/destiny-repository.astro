@@ -1,21 +1,13 @@
 ---
 import BaseLayout from '/src/layouts/BaseLayout.astro';
-import Prose from '/src/components/Prose.astro';
 import PeopleGrid from '/src/components/PeopleGrid.astro';
 const title = 'DESTINY climate and health evidence repository';
+import '../../styles/pages/tools__destiny-repository.css';
 ---
 
 <BaseLayout title={title}>
-<div class="gb-element-f0594603">
-<span class="gb-shape gb-shape-fab0093a gb-shape--divider"><svg preserveAspectRatio="none" viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg"><path d="M1200 100H0V0l400 77.2L1200 0z"></path></svg></span>
 
-<div class="gb-element-fe517c67">
-<h1 class="gb-text gb-text-9449d7f6">DESTINY climate and health evidence repository</h1>
-</div>
-</div>
-
-  <div class="site grid-container container hfeed">
-    <Prose>
+  
 
 			
 <div>
@@ -32,7 +24,7 @@ const title = 'DESTINY climate and health evidence repository';
 <p class="wp-block-paragraph">This section provides an overview of the current and previous versions of the DESTINY repository.</p>
 
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary><strong>v0.1 of <strong>DESTINY repository</strong></strong>:<strong> &#8220;Cape Town&#8221; (alpha, September 2026)</strong></summary>
-<div class="gb-element-d9ca9e51">
+<div class="gb-details-body">
 <p class="wp-block-paragraph"></p>
 
 <p class="wp-block-paragraph"><strong>1. Search.</strong> <br>Same as the version v0.2.</p>
@@ -44,14 +36,14 @@ const title = 'DESTINY climate and health evidence repository';
 </details>
 
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary><strong>v0.2 of DESTINY repository: &#8220;Krakow</strong>&#8220;<strong> (beta, December 2026)</strong></summary>
-<div class="gb-element-5b46231c">
+<div class="gb-details-body">
 <p class="wp-block-paragraph"></p>
 
 <p class="wp-block-paragraph" style="text-indent:0px"><strong>1. Search.</strong> <br>Published search string (<a href="https://www.ncbi.nlm.nih.gov/pubmed/42960860/">protocol</a>) which runs on a daily snapshot of the <a href="https://openalex.org/">OpenAlex</a> database. It currently retrieves ~11,5 million records.</p>
 
 <p class="wp-block-paragraph" style="text-indent:0px"><strong>2. Inclusion tool [</strong><a href="https://destiny-evidence.github.io/impact-case-1/v0.2.2/combination/"><strong>IN/OUT robot</strong></a><strong>].</strong><br>Decides, based on title and abstracts, whether records retrieved by the search are included. It works in two steps trained and evaluated with data annotated following our <a href="/wp-content/uploads/2026/12/Annotation_Guidance_DESTINY_V1.8_23062026.pdf" data-type="attachment" data-id="5215">annotation guidance</a>.</p>
 
-<div class="gb-element-4736be33">
+<div class="gb-details-body">
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary><strong>Step 1: Machine learning (ML) classifier</strong></summary>
 <p class="wp-block-paragraph">The classifier was trained with a random sample of 3,000 records from the search results, screened independently by three humans, with disagreements resolved by a fourth senior annotator. Training data was supplemented by a further 5,000 records randomly selected from the search results which were screened by <a href="https://crowd.cochrane.org/">Cochrane Crowd</a>, with disagreements resolved by senior annotators. At the timepoint of robot construction, only 4,547 records had been resolved, and remaining records were discarded. Models were tested with and without supplemental Crowd records. Hyperparameters were selected using a validation set of 1,350 held-out records (with an inclusion threshold achieving at least 95% recall).</p>
 </details>
@@ -67,7 +59,7 @@ const title = 'DESTINY climate and health evidence repository';
 
 <p class="wp-block-paragraph"><strong>3. Taxonomy tool [<a href="https://destiny-evidence.github.io/impact-case-1/v0.2.2/taxonomy/">TAXONOMY robot</a>].</strong> <br>Assigns taxonomy labels to included records, based on title and abstract, using a pruned version [<a href="https://vocab.evidence-repository.org/01a0899b-90a8-714e-87c0-7b00fff5a29f/1.0/">DESTINY Pruned v1.0</a>] of the full taxonomy published in the <a href="https://www.ncbi.nlm.nih.gov/pubmed/42960860/">protocol</a>. The data for tuning and validation was manually annotated following our <a href="/wp-content/uploads/2026/12/Annotation_Guidance_DESTINY-Taxonomy_V1.5_25112026.pdf" data-type="attachment" data-id="5214">annotation guidance</a>.</p>
 
-<div class="gb-element-6df49448">
+<div class="gb-details-body">
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary><strong>Details on taxonomy robot</strong></summary>
 <p class="wp-block-paragraph">For each taxonomy concept, a prompt based on the concept definition and scope note asks a LLM (gpt-5.6-luna) if the concept applies to the record. A record receives every concept for which the answer is yes. It was validated on 25 records from the set of included records and annotated independently by two humans, with disagreements resolved by a third. Because this is a small sample, the same records were used for prompt development as for evaluation. Results should therefore be treated as indicative and interpreted with caution.</p>
 
@@ -79,7 +71,7 @@ const title = 'DESTINY climate and health evidence repository';
 
 <p class="wp-block-paragraph"><strong>4. Geoparser tool [</strong><a href="https://github.com/ahalterman/mordecai3"><strong>GEOPARSER robot</strong></a><strong>].</strong><br>Uses <a href="https://github.com/ahalterman/mordecai3">Mordecai3: A Neural Geoparser and Event Geocoder</a> to identify the geographic focus (country level) of included records, based on title and abstract.</p>
 
-<div class="gb-element-e8063bcd">
+<div class="gb-details-body">
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary><strong>Details on geoparsing robot</strong></summary>
 <p class="wp-block-paragraph"><br>Mordecai3 performs ‘Named Entity Recognition’ to identify locations and then toponym resolution using a neural ranking model to resolve the extracted place, attaching each place to a unique <a href="https://www.geonames.org/">GeoNames identifier</a>. <a href="https://arxiv.org/html/2303.13675v1"><u>The tool reports</u> country-level accuracy of 94.2%</a>. Records referencing several places receive several identifiers; records that are place-independent or do not name a location carry no geographic data. It is important to note that the robot only identifies places mentioned in the title or abstract; it does not indicate the study’s geographical focus. As a result, all places mentioned in the abstract, including those referenced only as background information, may be identified.</p>
 </details>
@@ -90,7 +82,7 @@ const title = 'DESTINY climate and health evidence repository';
 
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:30%">
 <div>
-<img width="401" height="401" class="gb-media-bde4c969 img-rounded" alt="" title="logo" src="/wp-content/uploads/2026/12/logo.svg"/>
+<img width="401" height="401" class="gb-media img-rounded" alt="" title="logo" src="/wp-content/uploads/2026/12/logo.svg"/>
 </div>
 </div>
 </div>
@@ -133,233 +125,5 @@ const title = 'DESTINY climate and health evidence repository';
 <!-- TODO: set the correct Airtable tag for this people grid -->
 <PeopleGrid tag="Evaluation" />
 </div>
-    </Prose>
-  </div>
+  
 </BaseLayout>
-
-<style is:global>
-.gb-container .wp-block-image img{vertical-align:middle;}.gb-grid-wrapper .wp-block-image{margin-bottom:0;}.gb-highlight{background:none;}.gb-shape{line-height:0;}.gb-element-d9ca9e51{margin-left:24px}.gb-element-5b46231c{margin-left:24px}.gb-element-4736be33{margin-left:24px}.gb-element-6df49448{margin-left:24px;margin-top:0px}.gb-element-e8063bcd{margin-left:24px;margin-top:0px}.gb-element-2719bf71{background-color:#f0f2f5;height:97%;text-align:left;border-radius:8px;margin:5px;padding:20px 5px}@media (max-width:767px){.gb-element-2719bf71{margin-left:5px;margin-right:5px;padding-left:10px;padding-right:10px}}.gb-element-3eb23c14{background-color:#f0f2f5;height:97%;text-align:left;border-radius:8px;margin:5px;padding:20px 5px}@media (max-width:767px){.gb-element-3eb23c14{margin-left:5px;margin-right:5px;padding-left:10px;padding-right:10px}}.gb-element-41937b45{background-color:var(--contrast-2);color:var(--base-3);margin-top:80px;overflow-x:hidden;overflow-y:hidden;position:relative}.gb-element-41937b45:before{background-image:url('https://sites.generatepress.com/search/wp-content/uploads/sites/82/abstract-shapes.svg');background-position:center top;background-repeat:no-repeat;background-size:cover;bottom:0;content:"";left:0;opacity:0.05;position:absolute;right:0;top:0;z-index:0}.gb-element-a72b6004{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);position:relative;padding:140px 30px 60px 30px}.gb-element-e97e86c5{column-gap:80px;display:flex;grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:1024px){.gb-element-e97e86c5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}@media (max-width:767px){.gb-element-e97e86c5{display:flex;flex-direction:column;grid-template-columns:1fr}}.gb-element-9fee0420{width:50%;padding:0px}@media (max-width:767px){.gb-element-9fee0420{width:100%}}.gb-element-05614864{width:50%;padding:0px}@media (max-width:767px){.gb-element-05614864{width:100%}}.gb-element-2d363bb5{display:flex;justify-content:space-between;margin-top:60px;border-top:1px solid var(--base-3);padding:60px 0px}@media (max-width:767px){.gb-element-2d363bb5{flex-direction:column}}.gb-element-eca50149{height:100%;padding:0px}@media (max-width:767px){.gb-element-eca50149{width:100%}}.gb-element-f0594603{background-color:var(--base-2);position:relative}.gb-element-fe517c67{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);padding:160px 30px 100px 30px}@media (max-width:767px){.gb-element-fe517c67{padding-top:140px}}.gb-media-bde4c969{max-width:100%;object-fit:contain}.gb-media-bbbb5a1a{height:150px;max-width:100%;object-fit:cover;width:150px}.gb-media-0888abb3{height:150px;max-width:100%;object-fit:cover;width:150px}@media (max-width:767px){.gb-query-77f82d07{grid-template-columns:1fr}}@media (max-width:767px){.gb-query-ac5be0c4{grid-template-columns:1fr}}.gb-looper-91ca8ca6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1024px){.gb-looper-91ca8ca6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:767px){.gb-looper-91ca8ca6{grid-template-columns:1fr;padding-left:0px;padding-right:0px}}.gb-looper-4af2905b{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1024px){.gb-looper-4af2905b{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:767px){.gb-looper-4af2905b{grid-template-columns:1fr;padding-left:0px;padding-right:0px}}.gb-text-6bcc24ac{align-items:center;font-size:20px;margin-bottom:5px;text-align:center}.gb-text-9d53137b{font-size:18px;margin-bottom:5px;text-align:center}.gb-text-eabf5a04{font-size:16px;margin-bottom:3px;text-align:center}.gb-text-d8bcf067{align-items:center;font-size:20px;margin-bottom:5px;text-align:center}.gb-text-f10c70de{font-size:18px;margin-bottom:5px;text-align:center}.gb-text-50da5855{font-size:16px;margin-bottom:3px;text-align:center}.gb-text-04c6b59e{color:var(--base-2)}.gb-text-89712c35{padding-right:100px}@media (max-width:1024px){.gb-text-89712c35{padding-right:0px}}.gb-text-c892051c{align-items:center;color:var(--base-3);display:inline-flex;font-weight:600;justify-content:center;margin-right:20px;margin-top:30px;text-align:center;text-decoration:none;border:3px solid var(--base-2);border-radius:2px;padding:10px 20px}.gb-text-c892051c:is(:hover,:focus){border-bottom-color:var(--accent-hover);border-left-color:var(--accent-hover);border-right-color:var(--accent-hover);border-top-color:var(--accent-hover);color:var(--accent-hover)}@media (max-width:767px){.gb-text-c892051c{margin-bottom:20px}}.gb-text-8f0eafec{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-8f0eafec:is(:hover,:focus){background-color:var(--accent-2);color:var(--base-3)}.gb-text-8f0eafec .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-5f654377{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-5f654377:is(:hover,:focus){background-color:var(--accent-2);color:var(--accent-hover)}.gb-text-5f654377 .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-162d4243{color:#ffffff;font-size:17px}.gb-text-9449d7f6{margin-bottom:0px}.gb-shape-16da0fd7{color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;top:0;transform:scale(1,-1)}.gb-shape-16da0fd7 svg{color:var(--base-3);fill:var(--base-3);height:40px;width:100%}@media (max-width:767px){.gb-shape-16da0fd7 svg{height:20px;width:100%}}.gb-shape-fab0093a{bottom:0;color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;transform:scale(-1,1)}.gb-shape-fab0093a svg{fill:currentColor;width:100%;height:50px;color:var(--base-3)}:root{--gb-container-width:1600px;}
-
-/* GeneratePress Site CSS */ .main-navigation a {
-	letter-spacing: 1px;
-}
-
-.featured-image img, .post-image img {
-	border-radius: 8px;
-}
-
-.drop-shadow {
-	box-shadow: 0px 0px 20px rgba(200, 200, 200, 0.2);
-}
-
-.round-top-corners img {
-	border-radius: 8px 8px 0px 0px;
-}
-
-/* For many page builder / block themes */
-.wp-block-navigation__submenu-container {
-  border-radius: 6px;
-  overflow: hidden;
-}
-.wp-block-navigation__submenu-container > li:first-child > a {
-  border-radius: 6px 6px 0 0;
-}
-.wp-block-navigation__submenu-container > li:last-child > a {
-  border-radius: 0 0 6px 6px;
-}
-
-/* Fallback — catches most classic themes */
-nav .sub-menu,
-nav .children {
-  border-radius: 6px;
-  overflow: hidden;
-}
-nav .sub-menu > li:first-child > a,
-nav .children > li:first-child > a {
-  border-radius: 6px 6px 0 0;
-}
-nav .sub-menu > li:last-child > a,
-nav .children > li:last-child > a {
-  border-radius: 0 0 6px 6px;
-}
-
-.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a {
-	color: var(--accent);
-	border: 3px;
-	border-style: solid;
-	line-height: 36px;
-	border-radius: 2px;
-	margin-left: 20px;
-	transition: all 0.6s ease 0s;
-}
-
-.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a:hover {
-	color: var(--accent-hover);
-}
-
-.person-image {
-    background-image: url('/wp-content/uploads/2026/07/fallback.png');
-    background-size: 150%; /* increase this until the edges disappear */
-    background-position: center;
-}
-
-.mobile-menu {
-    display: none;
-}
-
-.shaped-circle {
-  border-radius: 50%;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-}
-
-/* Rounded square */
-.shaped-rounded {
-  clip-path: inset(0 round 24px);
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
-/* Hexagon */
-.shaped-hexagon {
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
-
-.img-rounded {
-  border-radius: 8px;
-}
-
-
-.wp-block-image .wp-element-caption {
-  text-align: left;
-}
-
-
-.wp-block-image .wp-element-caption {
-  text-align: left;
-}
-
-
-.wp-block-gallery.has-nested-images.gallery-carousel {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  gap: 1rem;
-}
-
-.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
-  flex: 0 0 80%;
-  margin: 0;
-  scroll-snap-align: center;
-}
-
-.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-}
-
-@media (min-width: 768px) {
-  .wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
-    flex-basis: calc(33.333% - 0.67rem);
-  }
-}
-
-.site-footer a:hover,
-.site-footer a:focus,
-.site-footer a:hover *,
-.site-footer a:focus *,
-.gb-element-41937b45 a:hover,
-.gb-element-41937b45 a:focus,
-.gb-element-41937b45 a:hover *,
-.gb-element-41937b45 a:focus * {
-  color: #66D18F !important;
-}
-
-.gb-element-10003c9d figure a {
-  display: block;
-}
-
-.gb-element-10003c9d figure img {
-  transition: transform .25s ease, filter .25s ease;
-}
-
-.gb-element-10003c9d figure a:hover img,
-.gb-element-10003c9d figure a:focus img {
-  transform: scale(1.08);
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
-}
-
-.gb-element-acec0f68 a:hover,
-.gb-element-acec0f68 a:focus,
-.gb-element-acec0f68 a:hover mark,
-.gb-element-acec0f68 a:focus mark,
-.gb-element-acec0f68 mark a:hover,
-.gb-element-acec0f68 mark a:focus {
-  color: #66D18F !important;
-}
-
-.gb-element-acec0f68 a,
-.gb-element-acec0f68 a mark {
-  transition: color .2s ease;
-}
-
-.gb-element-acec0f68 a:hover,
-.gb-element-acec0f68 a:focus,
-.gb-element-acec0f68 a:hover mark,
-.gb-element-acec0f68 a:focus mark,
-.gb-element-acec0f68 mark a:hover,
-.gb-element-acec0f68 mark a:focus {
-  color: #66D18F !important;
-}
-
-.gb-element-acec0f68 a,
-.gb-element-acec0f68 a mark {
-  transition: color .2s ease;
-}
-
-.gb-element-f38942c4 img,
-.gb-element-9a4cb2b3 img,
-.gb-element-d50722a8 img,
-.gb-element-505b92d6 img {
-  transition: filter .25s ease, transform .25s ease;
-}
-
-.gb-element-f38942c4 img,
-.gb-element-9a4cb2b3 img,
-.gb-element-d50722a8 img,
-.gb-element-505b92d6 img {
-  transition: transform .25s ease, filter .25s ease;
-}
-
-.gb-element-f38942c4:hover img,
-.gb-element-9a4cb2b3:hover img,
-.gb-element-d50722a8:hover img,
-.gb-element-505b92d6:hover img,
-.gb-element-f38942c4:focus-within img,
-.gb-element-9a4cb2b3:focus-within img,
-.gb-element-d50722a8:focus-within img,
-.gb-element-505b92d6:focus-within img {
-  transform: scale(1.08);
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
-}
-
-.wp-image-5823 {
-  transition: transform .25s ease, filter .25s ease;
-}
-
-a:hover .wp-image-5823,
-a:focus .wp-image-5823 {
-  transform: scale(1.04);
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
-}
-
- /* End GeneratePress Site CSS */
-
-.wp-container-core-columns-is-layout-8f761849{flex-wrap:nowrap;}.wp-container-core-group-is-layout-40f500c5{flex-direction:column;align-items:center;justify-content:flex-start;}.wp-elements-1 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}.wp-container-core-group-is-layout-8c6908c7{flex-wrap:nowrap;justify-content:flex-end;}.wp-elements-2 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}
-</style>

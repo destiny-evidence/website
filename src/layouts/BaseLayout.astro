@@ -1,19 +1,40 @@
 ---
 import '../styles/global.css';
+import '../styles/generatepress.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Prose from '../components/Prose.astro';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   bodyClass?: string;
+  /** Render the standard page hero (gb-hero) with the page title. Set false for custom heroes. */
+  hero?: boolean;
+  /** Override the hero h1 text (defaults to `title`). */
+  heroTitle?: string;
+  /** Optional meta line shown under the hero title (e.g. a date). */
+  heroMeta?: string;
+  /** Wrap slot content in <Prose>. Set false for pages with their own article markup. */
+  prose?: boolean;
+  /** Wrap slot content in the site container div. */
+  container?: boolean;
+  // Pages using the `layout:` frontmatter (e.g. MDX) receive their
+  // frontmatter fields as this nested prop in Astro 7.
+  frontmatter?: { title?: string; description?: string; bodyClass?: string };
 }
 
 const {
-  title,
+  title = Astro.props.frontmatter?.title ?? 'DESTINY',
+  hero = true,
+  heroTitle = title,
+  heroMeta,
+  prose = true,
+  container = true,
   description =
+    Astro.props.frontmatter?.description ??
     'DESTINY – Digital Evidence Synthesis Tool Innovation for Yielding Improvements in Climate & Health. Trustworthy AI-assisted tools to make climate and health evidence faster to produce, easier to update and more useful for decision makers.',
-  bodyClass = '',
+  bodyClass = Astro.props.frontmatter?.bodyClass ?? '',
 } = Astro.props;
 ---
 
@@ -35,7 +56,34 @@ const {
   <body class={bodyClass}>
     <Header />
     <main class="site-main" id="content">
-      <slot />
+      {
+        hero && (
+          <div class="gb-hero">
+            <span class="gb-shape gb-shape--bottom gb-shape--divider">
+              <svg preserveAspectRatio="none" viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1200 100H0V0l400 77.2L1200 0z" />
+              </svg>
+            </span>
+            <div class="gb-hero-inner">
+              <h1 class="gb-hero-title">{heroTitle}</h1>
+              {heroMeta && <p class="gb-hero-meta">{heroMeta}</p>}
+            </div>
+          </div>
+        )
+      }
+      {
+        container ? (
+          <div class="site grid-container container hfeed">
+            {prose ? <Prose><slot /></Prose> : <slot />}
+          </div>
+        ) : prose ? (
+          <Prose>
+            <slot />
+          </Prose>
+        ) : (
+          <slot />
+        )
+      }
     </main>
     <Footer />
   </body>

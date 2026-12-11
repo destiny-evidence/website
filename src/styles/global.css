@@ -204,14 +204,12 @@ a.button:hover,
 }
 .site-content { display: flex; }
 .content-area { width: 100%; }
-.inside-article,
-.inside-page-header {
+.inside-article {
   background-color: var(--base-3);
   padding: 70px 30px 20px 30px;
 }
 @media (max-width: 768px) {
-  .inside-article,
-  .inside-page-header { padding: 80px 30px 20px 30px; }
+  .inside-article { padding: 80px 30px 20px 30px; }
 }
 
 .full-width-content .container.grid-container { width: 100%; }
