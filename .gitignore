@@ -6,4 +6,8 @@ dist/
 .idea/
 public/
 data/
+# Keep the hand-written menu.json, ignore only the Airtable-synced data files
+!src/data/
+src/data/*
+!src/data/menu.json
 src/mirror

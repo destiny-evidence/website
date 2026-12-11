@@ -1,0 +1,54 @@
+[
+  {
+    "label": "About",
+    "href": "/what-we-do/",
+    "children": [
+      { "label": "Who we are", "href": "/what-we-do/consortium/" },
+      { "label": "How we work", "href": "/what-we-do/co-creation/" },
+      { "label": "Advisory board", "href": "/what-we-do/advisory-board/" }
+    ]
+  },
+  {
+    "label": "Tools",
+    "href": "/tools/",
+    "children": [
+      { "label": "DESTINY repository", "href": "/tools/destiny-repository/" },
+      { "label": "Agentic map builder", "href": "/tools/agentic-map-builder/" },
+      { "label": "Data extraction evaluation toolkit", "href": "/tools/data-extraction-evaluation-toolkit/" },
+      { "label": "Open data system", "href": "/tools/open-data-system/" },
+      { "label": "Technical roadmap", "href": "/tools/technical-roadmap/" }
+    ]
+  },
+  {
+    "label": "Evidence",
+    "href": "/evidence/",
+    "children": [
+      { "label": "Climate & health", "href": "/evidence/climate-and-health-repository/" },
+      { "label": "Cities", "href": "/evidence/cities/" },
+      { "label": "Mortality & morbidity", "href": "/evidence/mortality-morbidity/" },
+      { "label": "Food systems", "href": "/evidence/food-systems/" },
+      { "label": "Urban heat adaptation", "href": "/evidence/urban-heat/" },
+      { "label": "Nature-based solutions", "href": "/evidence/nature-based-solutions/" }
+    ]
+  },
+  {
+    "label": "Learning",
+    "href": "/learning/",
+    "children": [
+      { "label": "Responsible AI use", "href": "/learning/responsible-ai-use/" },
+      { "label": "Open data standards", "href": "/learning/open-data-standards/" },
+      { "label": "Storytelling", "href": "/learning/storytelling/" }
+    ]
+  },
+  {
+    "label": "Latest",
+    "href": "/latest/",
+    "children": [
+      { "label": "Journal articles", "href": "/latest/journal-articles/" },
+      { "label": "Living evidence", "href": "/latest/living-evidence/" },
+      { "label": "News", "href": "/latest/news/" },
+      { "label": "Events", "href": "/latest/events/" },
+      { "label": "Subscribe", "href": "/latest/newsletter/" }
+    ]
+  }
+]
