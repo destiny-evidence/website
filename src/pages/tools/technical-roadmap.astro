@@ -1,10 +1,2930 @@
 ---
 import BaseLayout from '/src/layouts/BaseLayout.astro';
-import rawBody from '/src/mirror/pages/technical-roadmap.html?raw';
-const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+import Prose from '/src/components/Prose.astro';
 const title = 'Technical roadmap';
 ---
 
 <BaseLayout title={title}>
-  <Fragment set:html={body} />
+<div class="gb-element-f0594603">
+<span class="gb-shape gb-shape-fab0093a gb-shape--divider"><svg preserveAspectRatio="none" viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg"><path d="M1200 100H0V0l400 77.2L1200 0z"></path></svg></span>
+
+<div class="gb-element-fe517c67">
+<h1 class="gb-text gb-text-9449d7f6">Technical roadmap</h1>
+</div>
+</div>
+
+  <div class="site grid-container container hfeed">
+    <Prose>
+
+			
+<div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:70%">
+<p class="wp-block-paragraph">In community efforts like the <a href="https://www.evidencesic.org/" target="_blank" rel="noopener">Evidence Infrastructure Collaborative</a> (ESIC), projects rely on what others build. DESTINY is a major contributor to ESIC&#8217;s <a href="https://www.evidencesic.org/use-open-data-system" target="_blank" rel="noopener">open data system</a>, which sectoral and regional hubs across ESIC will depend on, and we are also developing AI-enabled synthesis and evaluation tools. <a href="/co-creation/" data-type="page" data-id="2605">Together with interest holders</a>, we set our priorities with the needs of user communities in mind, and when a feature&#8217;s timing changes, we flag it here and in our <a href="/newsletter/" data-type="page" data-id="5312">newsletter</a> so dependent projects can plan around it.</p>
+
+<p class="wp-block-paragraph">DESTINY is developing a technical roadmap to provide a structured overview of software development activities within the scope of DESTINY and associated projects. The roadmap will show the current state of software capabilities, planned developments, and longer-term technical ambitions for DESTINY&#8217;s contributions to ESIC&#8217;s <a href="https://www.evidencesic.org/use-open-data-system" data-type="link" data-id="https://destiny-evidence.org/open-data-system/" target="_blank" rel="noopener">open data system</a>.</p>
+
+<p class="wp-block-paragraph">The roadmap is intended to support transparency, coordination, strategic planning and community engagement around the development of open and sustainable software infrastructure for evidence synthesis.</p>
+
+<p class="wp-block-paragraph">The roadmap focuses on software and technical capabilities developed through DESTINY and recognises important contributions made by associated projects. It reflects the collective impact ambition of the <a href="https://www.evidencesic.org/" target="_blank" rel="noopener">Evidence Synthesis Infrastructure Collaborative (ESIC)</a> and recognises the dependencies of other community projects on the technology which DESTINY is developing.</p>
+
+<p class="wp-block-paragraph">The roadmap will be reviewed and updated at least twice a year to reflect completed developments, changing priorities, emerging opportunities and lessons learned through implementation. Updates will be added to this page, summarised in news items, and sent to our newsletter subscribers.</p>
+
+<div style="height:100px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h1 class="wp-block-heading">Latest updates</h1>
+
+<p class="wp-block-paragraph">At least twice a year, we will publish a <a href="/news/" data-type="page" data-id="266">news</a> item and send a newsletter summarising the updates we have made to this technical roadmap. Those news items will be catalogued here for quick reference.</p>
+
+<div><div class="gb-looper-0c694cc5">
+<div class="gb-loop-item gb-loop-item-fdee2b3d post-4196 post type-post status-publish format-standard hentry category-news tag-technical-roadmap infinite-scroll-item">
+<h2 class="gb-text gb-text-2a087c6c"><a href="/destiny-technical-roadmap-update-august-2026/">DESTINY technical roadmap update &#8211; August 2026</a></h2>
+
+<p class="gb-text gb-text-f67c0fb0">August 24, 2026</p>
+
+<p class="gb-text">Welcome to the first update to the DESTINY technical roadmap! Updates will be published twice a year on the roadmap webpage. Changes will be summarised &#8230; <a title="DESTINY technical roadmap update &#8211; August 2026" class="read-more" href="/destiny-technical-roadmap-update-august-2026/" aria-label="Read more about DESTINY technical roadmap update &#8211; August 2026">Read More</a></p>
+</div>
+</div>
+
+<div class="gb-element-373bd69f gb-query-loop-pagination">
+
+</div>
+
+</div>
+
+<div style="height:100px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h1 class="wp-block-heading">Current state of development</h1>
+
+<p class="wp-block-paragraph">Each feature is described using our <a href="/destiny-software-readiness-taxonomy/">software readiness taxonomy</a>; a set of categories that tell you how ready it is, who can use it, and what kind of support to expect.&nbsp;</p>
+
+<h2 class="wp-block-heading">Living evidence repository</h2>
+
+<p class="wp-block-paragraph">DESTINY is developing <a href="/open-data-system/" data-type="link" data-id="https://destiny-evidence.org/open-data-system/">open-source living evidence database software</a> that continuously ingests new evidence from different data sources. We are applying this software to offer a repository containing the relevant scientific evidence in the field of <a href="/climate-and-health-repository/">climate and health</a>, while related projects are using the same software to develop repositories of evidence on other topics. The repository ingests evidence data from structured bibliographic databases such as OpenAlex, and will also ingest evidence from a variety of less structured “grey literature” sources.</p>
+
+<details class="wp-block-details">
+<summary>Abstract retrieval</summary>
+
+<p>&#8211;</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Adaptable</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Bulk importer</summary>
+
+<p>A way to import records in bulk from OpenAlex snapshots</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Real-world Evaluated</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Climate &amp; Health classification pipeline</summary>
+
+<p>An automated pipeline which searches for, assesses relevance of, and tags with taxonomy terms climate &amp; health literature</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Beta</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Domain-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Embedded Component</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Supported</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Enrichment</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Study identification and selection</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sept-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Climate &amp; Health relevance classifier</summary>
+
+<p>A classifier which predicts whether a title &amp; abstract are relevant to the domain of Climate &amp; Health</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Beta</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Benchmark-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Domain-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Code Library</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Enrichment</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Study identification and selection</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sep-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Climate &amp; Health taxonomy tagger</summary>
+
+<p>A process which will predict tags from the DESTINY taxonomy which describe a title and abstract</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Beta</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Benchmark-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Domain-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Code Library</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Enrichment</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Study identification and selection</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sep-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Closed-access abstract mining</summary>
+
+<p>A way to retrieve and mine closed-access abstracts for inclusion within repository search, classification and evaluation</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Embedded Component</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sept-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Community administration UI</summary>
+
+<p>An administration interface which allows the configuration of the component parts of a community and its repositories (annotations, automations, taxonomies)</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web Application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Core ontology <span class="status-emoji">🌐</span></summary>
+
+<p>A developed core ontology which supports the basic elements of evidence synthesis</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Code Library</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Storage</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>CSV importer</summary>
+
+<p>Bespoke importers which allow bibliographic, taxonomic, and extraction data to be imported to the repository as &#8220;raw&#8221; enhancements</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Deduplication toolkit</summary>
+
+<p>A highly accurate, tested deduplication algorithm packaged as a python library for integration into robots and the repository</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>In Development</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Demonstrator UI</summary>
+
+<p>Deprecating the initial Demonstrator UI delivered in 2025 in favour of the user interface components built more recently</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Deprecated</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Domain-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web Application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Faceted search</summary>
+
+<p>Allows the dynamic filtering of search results using taxonomy tags</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Granular permissions <span class="status-emoji">🌐</span></summary>
+
+<p>Access control which limits a user&#8217;s ability to interact with resources from other communities</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Embedded Component</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Supported</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Storage</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Import API</summary>
+
+<p>Import of data from external sources (including OpenAlex, extracted data, bibliographic data)</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>API Service</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Study identification and selection</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Incremental importer</summary>
+
+<p>Daily updates to the repository based on new records in OpenAlex</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web Application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Integrated deduplication <span class="status-emoji">🌐</span></summary>
+
+<p>Records are automatically deduplicated across the entire repository on import. Deduplication is non-destructive.</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Embedded Component</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Supported</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Study identification and selection</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sept-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Python SDK <span class="status-emoji">🌐</span></summary>
+
+<p>A software development kit which makes it easier to build against the repository infrastructure</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Code Library</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Relevance classifier</summary>
+
+<p>Classifier which determines whether a reference is relevant to the &#8220;Climate &amp; Health&#8221; domain based on title and abstract</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Prototype</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Relevance robot</summary>
+
+<p>A robot which integrates the relevance classifier with the repository using the robots protocol</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Prototype</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>User-driven full text uploading</summary>
+
+<p>A way for users to upload relevant full texts not fetched by automated processes for analysis</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web Application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="wp-block-heading">Data extraction evaluation toolkit</h2>
+
+<p class="wp-block-paragraph">The <a href="/data-extraction-evaluation-toolkit/">Data Extraction Evaluation Toolkit</a> (DEET) is an open-source toolkit for evaluating AI-assisted data extraction in evidence synthesis. Extracting structured information from research studies is one of the most time-consuming stages of the synthesis process, and robust evaluation is essential to ensure AI tools are reliable and fit for purpose. DEET enables users to compare AI-generated outputs against human-created reference datasets using reusable, modular workflows built on findable, accessible, interoperable and reusable (FAIR) principles. </p>
+
+<details class="wp-block-details">
+<summary>Automated taxonomy extraction and evaluation <span class="status-emoji">🌐</span></summary>
+
+<p>DEET, the data extraction evaluation toolkit, can use taxonomy/vocabulary hierarchical structure to optimise prompts for large taxonomy extraction</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Experimental</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Evaluation</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Data extraction</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sept-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>DEET UI <span class="status-emoji">🌐</span></summary>
+
+<p>DEET, the data extraction evaluation toolkit will have a web UI that allows users to build and evaluate automated data extraction pipelines interactively</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web Application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Evaluation</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Data extraction</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-27</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Evaluation of classification with LLMs</summary>
+
+<p>DEET, the Data Extraction Evaluation Toolkit can be used to classify documents using LLMs, and to evaluate how well LLMs can classify documents. Classification is useful for screening, or coding study themes</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Beta</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Enrichment</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Evaluation of data extraction for evidence synthesis with LLMs</summary>
+
+<p>DEET, the Data Extraction Evaluation Toolkit can be used to extract attributes of interest from published research documents using LLMs, and to evaluate how well LLMs can extract data. Data extraction is required for analysis of evidence</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Beta</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Enrichment</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Evaluation of subgroup- and treatment-level data extraction using LLMs <span class="status-emoji">🌐</span></summary>
+
+<p>DEET, the data extraction evaluation toolkit, will provide users with the means to test, develop and evaluate automated approaches to extracting subgroup- and treatment-level data from intervention studies</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Evaluation</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Data extraction</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sept-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="wp-block-heading">Enhancements</h2>
+
+<p class="wp-block-paragraph">Enhancements are automated processes that help keep records in the living evidence repository complete, consistent and up to date. Users can also contribute enhancements back to the repository so that others can benefit from that work, for example, human-coded labels created using existing evidence synthesis tools. </p>
+
+<details class="wp-block-details">
+<summary>EPPI-Reviewer importer</summary>
+
+<p>&#8211;</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Full text retrieval</summary>
+
+<p>A robot which fetches full texts and abstracts from additional databases to supplement those gathered from OpenAlex</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Adaptable</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Generic robots</summary>
+
+<p>The ability to deploy a single robot whose behaviour can be determined by parameters supplied in the enhancement request</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Embedded Component</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Supported</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Enrichment</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Geolocation robot</summary>
+
+<p>A robot which annotates references with mentioned geographic entities using the mordecai3 model.</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>In Development</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Import search results</summary>
+
+<p>The ability to import results from a search in another database as bibliographic metadata into the repository, marking these as in-scope for a particular community.</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Prototype</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web Application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Study identification and selection</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sept-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Integrated full text fetching</summary>
+
+<p>A process which will fetch as many full texts as are available given publisher constraints given a user&#8217;s credentials</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Embedded Component</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Ingestion</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>References API</summary>
+
+<p>Fetch enhancements associated with references</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>API Service</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Interaction</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Robots API</summary>
+
+<p>Integration of enhancing processes to classify/enrich references in the repository</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>API Service</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Scaling enhancement storage <span class="status-emoji">🌐</span></summary>
+
+<p>Ensure that the storage of enhancements can scale effectively across multiple communities without limiting the ability for communities to experiment.</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>🌐 General</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Embedded Component</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Supported</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Storage</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>General infrastructure</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Jun-27</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Streamlined EPPI imports</summary>
+
+<p>Easy import of data from EPPI reviewer which is aligned with a supported taxonomy</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web Application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Best effort</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Enrichment</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Data extraction</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Dec-26</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Transferability model</summary>
+
+<p>Model for determining whether a reference is relevant to policy-makers in Cameroon</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Transferability robot</summary>
+
+<p>A robot which implements the transferability model as part of the repository ecosystem</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>In Development</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="wp-block-heading">User interfaces</h2>
+
+<p class="wp-block-paragraph">Data from the living evidence repository is served to users through bespoke user interfaces (UI) and a variety of APIs. DESTINY’s bespoke user interface for our&nbsp;<a href="/climate-and-health-repository/">climate and health repository</a>, the&nbsp;<a href="/agentic-map-builder/">agentic map builder</a>, is an agentic AI tool that speeds up the process of building evidence gap maps while keeping a human expert in control of the key decisions.</p>
+
+<details class="wp-block-details">
+<summary>Agentic mapping backend</summary>
+
+<p>Backend functionality that supports: a) agentic decomposition and transformation of a plain-language user query into a search (free-text, taxonomy, snowballing); b) agentic execution of search(es), formulation of screening criteria, and screening of search results; c) mapping of search results against either agentically derived or taxonomy terminology</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Internal</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Untested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Prototype</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Command-line tool</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>Experimental</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Interaction</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>Study identification and selection</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Agentic mapping interface</summary>
+
+<p>Natural language system &amp; interface to allow users to navigate the mapping and faceted search interfaces</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Beta</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>Developer-tested</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Prototype</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>Sept-27</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Keyword search interface</summary>
+
+<p>An interface over the repository which allows boolean search over titles and abstracts, with short summaries of results shown in a paginated interface</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>Web application</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>Interaction</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Mapping interface</summary>
+
+<p>A machine interface which presents published vocabularies for use in UIs, repository storage, and robots</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Reference display</summary>
+
+<p>A rich display of the enhanced data of a result, including taxonomy tagging and extracted data</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>Project-specific</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Search API</summary>
+
+<p>Keyword search and annotation filtering of references within the repository (including segmenting by sub-repository/domain)</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Production</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>API service</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Vocabulary builder interface</summary>
+
+<p>Tools for building simple OWL ontologies and SKOS taxonomies to form a vocabulary which defines linked data within the repository. Also includes an MCP to allow LLM assisted vocabulary construction</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Partner</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+
+<details class="wp-block-details">
+<summary>Vocabulary reader interface</summary>
+
+<p>An interface to present SKOS taxonomies to users and solicit feedback on them</p>
+
+<table class="feature-details-table">
+<tbody>
+
+<tr>
+<th scope="row">Availability</th>
+<td>Beta</td>
+</tr>
+
+<tr>
+<th scope="row">Validation</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Maturity</th>
+<td>Pilot</td>
+</tr>
+
+<tr>
+<th scope="row">Portability</th>
+<td>General-purpose</td>
+</tr>
+
+<tr>
+<th scope="row">Interaction mode</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Support</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Theme</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Systematic review stage</th>
+<td>&#8211;</td>
+</tr>
+
+<tr>
+<th scope="row">Planned release</th>
+<td>&#8211;</td>
+</tr>
+
+</tbody>
+</table>
+
+</details>
+</div>
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:30%">
+<div>
+<img width="1500" height="1499" class="gb-media-bde4c969 img-rounded" alt="Decorative element" title="2" src="/wp-content/uploads/2026/07/2.svg"/>
+</div>
+</div>
+</div>
+</div>
+    </Prose>
+  </div>
 </BaseLayout>
+
+<style is:global>
+.gb-container .wp-block-image img{vertical-align:middle;}.gb-grid-wrapper .wp-block-image{margin-bottom:0;}.gb-highlight{background:none;}.gb-shape{line-height:0;}.gb-element-373bd69f{align-items:center;column-gap:10px;display:flex;justify-content:center;margin-top:20px;row-gap:10px}.gb-element-41937b45{background-color:var(--contrast-2);color:var(--base-3);margin-top:80px;overflow-x:hidden;overflow-y:hidden;position:relative}.gb-element-41937b45:before{background-image:url('https://sites.generatepress.com/search/wp-content/uploads/sites/82/abstract-shapes.svg');background-position:center top;background-repeat:no-repeat;background-size:cover;bottom:0;content:"";left:0;opacity:0.05;position:absolute;right:0;top:0;z-index:0}.gb-element-a72b6004{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);position:relative;padding:140px 30px 60px 30px}.gb-element-e97e86c5{column-gap:80px;display:flex;grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:1024px){.gb-element-e97e86c5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}@media (max-width:767px){.gb-element-e97e86c5{display:flex;flex-direction:column;grid-template-columns:1fr}}.gb-element-9fee0420{width:50%;padding:0px}@media (max-width:767px){.gb-element-9fee0420{width:100%}}.gb-element-05614864{width:50%;padding:0px}@media (max-width:767px){.gb-element-05614864{width:100%}}.gb-element-2d363bb5{display:flex;justify-content:space-between;margin-top:60px;border-top:1px solid var(--base-3);padding:60px 0px}@media (max-width:767px){.gb-element-2d363bb5{flex-direction:column}}.gb-element-eca50149{height:100%;padding:0px}@media (max-width:767px){.gb-element-eca50149{width:100%}}.gb-element-f0594603{background-color:var(--base-2);position:relative}.gb-element-fe517c67{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);padding:160px 30px 100px 30px}@media (max-width:767px){.gb-element-fe517c67{padding-top:140px}}.gb-looper-0c694cc5{column-gap:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}@media (max-width:767px){.gb-looper-0c694cc5{grid-template-columns:1fr}}.gb-loop-item-fdee2b3d{background-color:#fafafa;padding:20px}.gb-text-2a087c6c{font-size:30px;margin-bottom:5px}.gb-text-f67c0fb0{font-size:14px;margin-bottom:30px}.gb-text-36a3e69d{background-color:#ffffff;color:#000000;display:inline-flex;font-size:14px;line-height:1;text-decoration:none;border:1px solid #000;padding:1rem}.gb-text-89f57b85{background-color:#ffffff;color:#000000;display:inline-flex;font-size:14px;line-height:1;text-decoration:none;border:1px solid #000;padding:1rem}.gb-text-04c6b59e{color:var(--base-2)}.gb-text-89712c35{padding-right:100px}@media (max-width:1024px){.gb-text-89712c35{padding-right:0px}}.gb-text-c892051c{align-items:center;color:var(--base-3);display:inline-flex;font-weight:600;justify-content:center;margin-right:20px;margin-top:30px;text-align:center;text-decoration:none;border:3px solid var(--base-2);border-radius:2px;padding:10px 20px}.gb-text-c892051c:is(:hover,:focus){border-bottom-color:var(--accent-hover);border-left-color:var(--accent-hover);border-right-color:var(--accent-hover);border-top-color:var(--accent-hover);color:var(--accent-hover)}@media (max-width:767px){.gb-text-c892051c{margin-bottom:20px}}.gb-text-8f0eafec{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-8f0eafec:is(:hover,:focus){background-color:var(--accent-2);color:var(--base-3)}.gb-text-8f0eafec .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-5f654377{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-5f654377:is(:hover,:focus){background-color:var(--accent-2);color:var(--accent-hover)}.gb-text-5f654377 .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-162d4243{color:#ffffff;font-size:17px}.gb-text-9449d7f6{margin-bottom:0px}.gb-query-page-numbers-5919958f{align-items:center;column-gap:5px;display:flex;justify-content:center;row-gap:5px}.gb-query-page-numbers-5919958f .page-numbers{background-color:#ffffff;color:#000000;display:inline-flex;font-size:14px;line-height:1;text-decoration:none;border:1px solid #000;padding:1rem}.gb-query-page-numbers-5919958f .page-numbers.current{border-bottom-width:0;border-left-width:0;border-right-width:0;border-top-width:0}.gb-query-page-numbers-5919958f .page-numbers.dots{border-bottom-width:0;border-left-width:0;border-right-width:0;border-top-width:0}.gb-media-bde4c969{height:400px;max-width:100%;object-fit:contain}.gb-shape-16da0fd7{color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;top:0;transform:scale(1,-1)}.gb-shape-16da0fd7 svg{color:var(--base-3);fill:var(--base-3);height:40px;width:100%}@media (max-width:767px){.gb-shape-16da0fd7 svg{height:20px;width:100%}}.gb-shape-fab0093a{bottom:0;color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;transform:scale(-1,1)}.gb-shape-fab0093a svg{fill:currentColor;width:100%;height:50px;color:var(--base-3)}:root{--gb-container-width:1600px;}
+
+/* GeneratePress Site CSS */ .main-navigation a {
+	letter-spacing: 1px;
+}
+
+.featured-image img, .post-image img {
+	border-radius: 8px;
+}
+
+.drop-shadow {
+	box-shadow: 0px 0px 20px rgba(200, 200, 200, 0.2);
+}
+
+.round-top-corners img {
+	border-radius: 8px 8px 0px 0px;
+}
+
+/* For many page builder / block themes */
+.wp-block-navigation__submenu-container {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.wp-block-navigation__submenu-container > li:first-child > a {
+  border-radius: 6px 6px 0 0;
+}
+.wp-block-navigation__submenu-container > li:last-child > a {
+  border-radius: 0 0 6px 6px;
+}
+
+/* Fallback — catches most classic themes */
+nav .sub-menu,
+nav .children {
+  border-radius: 6px;
+  overflow: hidden;
+}
+nav .sub-menu > li:first-child > a,
+nav .children > li:first-child > a {
+  border-radius: 6px 6px 0 0;
+}
+nav .sub-menu > li:last-child > a,
+nav .children > li:last-child > a {
+  border-radius: 0 0 6px 6px;
+}
+
+.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a {
+	color: var(--accent);
+	border: 3px;
+	border-style: solid;
+	line-height: 36px;
+	border-radius: 2px;
+	margin-left: 20px;
+	transition: all 0.6s ease 0s;
+}
+
+.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a:hover {
+	color: var(--accent-hover);
+}
+
+.person-image {
+    background-image: url('/wp-content/uploads/2026/07/fallback.png');
+    background-size: 150%; /* increase this until the edges disappear */
+    background-position: center;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.shaped-circle {
+  border-radius: 50%;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+/* Rounded square */
+.shaped-rounded {
+  clip-path: inset(0 round 24px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Hexagon */
+.shaped-hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+
+.img-rounded {
+  border-radius: 8px;
+}
+
+
+.wp-block-image .wp-element-caption {
+  text-align: left;
+}
+
+
+.wp-block-image .wp-element-caption {
+  text-align: left;
+}
+
+
+.wp-block-gallery.has-nested-images.gallery-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 1rem;
+}
+
+.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
+  flex: 0 0 80%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
+    flex-basis: calc(33.333% - 0.67rem);
+  }
+}
+
+.site-footer a:hover,
+.site-footer a:focus,
+.site-footer a:hover *,
+.site-footer a:focus *,
+.gb-element-41937b45 a:hover,
+.gb-element-41937b45 a:focus,
+.gb-element-41937b45 a:hover *,
+.gb-element-41937b45 a:focus * {
+  color: #66D18F !important;
+}
+
+.gb-element-10003c9d figure a {
+  display: block;
+}
+
+.gb-element-10003c9d figure img {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.gb-element-10003c9d figure a:hover img,
+.gb-element-10003c9d figure a:focus img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+.gb-element-acec0f68 a:hover,
+.gb-element-acec0f68 a:focus,
+.gb-element-acec0f68 a:hover mark,
+.gb-element-acec0f68 a:focus mark,
+.gb-element-acec0f68 mark a:hover,
+.gb-element-acec0f68 mark a:focus {
+  color: #66D18F !important;
+}
+
+.gb-element-acec0f68 a,
+.gb-element-acec0f68 a mark {
+  transition: color .2s ease;
+}
+
+.gb-element-acec0f68 a:hover,
+.gb-element-acec0f68 a:focus,
+.gb-element-acec0f68 a:hover mark,
+.gb-element-acec0f68 a:focus mark,
+.gb-element-acec0f68 mark a:hover,
+.gb-element-acec0f68 mark a:focus {
+  color: #66D18F !important;
+}
+
+.gb-element-acec0f68 a,
+.gb-element-acec0f68 a mark {
+  transition: color .2s ease;
+}
+
+.gb-element-f38942c4 img,
+.gb-element-9a4cb2b3 img,
+.gb-element-d50722a8 img,
+.gb-element-505b92d6 img {
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.gb-element-f38942c4 img,
+.gb-element-9a4cb2b3 img,
+.gb-element-d50722a8 img,
+.gb-element-505b92d6 img {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.gb-element-f38942c4:hover img,
+.gb-element-9a4cb2b3:hover img,
+.gb-element-d50722a8:hover img,
+.gb-element-505b92d6:hover img,
+.gb-element-f38942c4:focus-within img,
+.gb-element-9a4cb2b3:focus-within img,
+.gb-element-d50722a8:focus-within img,
+.gb-element-505b92d6:focus-within img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+.wp-image-5823 {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+a:hover .wp-image-5823,
+a:focus .wp-image-5823 {
+  transform: scale(1.04);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+ /* End GeneratePress Site CSS */
+
+.wp-container-core-columns-is-layout-8f761849{flex-wrap:nowrap;}.wp-elements-1 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}.wp-container-core-group-is-layout-8c6908c7{flex-wrap:nowrap;justify-content:flex-end;}.wp-elements-2 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}
+</style>

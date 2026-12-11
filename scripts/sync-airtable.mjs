@@ -12,12 +12,15 @@
  *                            Lead_* = lead role.
  *   - "Photo"                attachments, each with several renditions
  *                            (thumbnails.small / .large / .full and the original url);
- *                            the person card uses the small thumbnail only.
+ *                            the smallest rendition still large enough for
+ *                            IMG_MAX_SIZE is downloaded, downscaled to max
+ *                            IMG_MAX_SIZE x IMG_MAX_SIZE px (default 150), and stored.
  *   - "Order"                sort key for the people grid — a zero-padded STRING
  *                            (e.g. "0010"); must stay a string, the zero prefix matters.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -40,6 +43,9 @@ const {
   AIRTABLE_PUB_TYPE_FIELD = 'Type',
   AIRTABLE_PUB_TAGS_FIELD = 'Tags',
 } = process.env;
+
+// Optional: cap for the locally stored images (square, in px). Defaults to 150.
+const IMG_MAX_SIZE = Number(process.env.IMG_MAX_SIZE) || 150;
 
 function requireAirtableConfig() {
   if (!AIRTABLE_API_KEY || !AIRTABLE_BASE_ID) {
@@ -122,6 +128,40 @@ function thumbnailUrl(attachments) {
   return first.thumbnails?.small?.url || first.thumbnails?.large?.url || first.url || null;
 }
 
+// Approximate longest-side sizes (in px) of Airtable's predefined renditions.
+const RENDITION_LIMITS = [
+  ['small', 80],
+  ['large', 500],
+  ['full', 1000],
+];
+
+/**
+ * Pick the smallest rendition still large enough to fill the IMG_MAX_SIZE box,
+ * so we never download the full-scale original when a thumbnail suffices.
+ * If every rendition is smaller than the cap, the largest available is used.
+ */
+function bestImageUrl(attachments) {
+  if (!Array.isArray(attachments) || attachments.length === 0) return null;
+  const first = attachments[0];
+
+  const candidates = RENDITION_LIMITS.map(([name, limit]) => ({
+    url: first.thumbnails?.[name]?.url,
+    limit,
+  })).filter((c) => c.url);
+
+  if (first.url) {
+    const originalMax = first.width && first.height ? Math.max(first.width, first.height) : Infinity;
+    candidates.push({ url: first.url, limit: originalMax });
+  }
+  if (candidates.length === 0) return null;
+
+  const sufficient = candidates.filter((c) => c.limit >= IMG_MAX_SIZE);
+  if (sufficient.length > 0) {
+    return sufficient.reduce((a, b) => (a.limit <= b.limit ? a : b)).url;
+  }
+  return candidates.reduce((a, b) => (a.limit >= b.limit ? a : b)).url;
+}
+
 async function fetchAllRecords(tableName) {
   requireAirtableConfig();
   const records = [];
@@ -167,7 +207,7 @@ function extensionFromUrlOrMime(url = '', mime = '') {
 
 async function downloadPersonImage(attachments, personSlug) {
   const first = Array.isArray(attachments) ? attachments[0] : null;
-  const sourceUrl = thumbnailUrl(attachments);
+  const sourceUrl = bestImageUrl(attachments);
   if (!sourceUrl) return null;
 
   const imgRes = await fetch(sourceUrl);
@@ -176,14 +216,18 @@ async function downloadPersonImage(attachments, personSlug) {
     return null;
   }
 
-  // Thumbnails may be re-encoded (usually JPEG); trust the served content type.
+  // Smallest rendition that still covers IMG_MAX_SIZE; trust the served content type.
   const mime = imgRes.headers.get('content-type') || first?.type || '';
   const ext = extensionFromUrlOrMime(sourceUrl, mime);
   const filename = `${personSlug}.${ext}`;
   const destPath = path.join(IMAGES_DIR, filename);
 
+  // Store only a downscaled copy (max IMG_MAX_SIZE on both sides, sharp keeps format).
   const buffer = Buffer.from(await imgRes.arrayBuffer());
-  await fs.writeFile(destPath, buffer);
+  const resized = await sharp(buffer)
+    .resize({ width: IMG_MAX_SIZE, height: IMG_MAX_SIZE, fit: 'inside', withoutEnlargement: true })
+    .toBuffer();
+  await fs.writeFile(destPath, resized);
   return `/images/people/${filename}`;
 }
 

@@ -1,10 +1,393 @@
 ---
 import BaseLayout from '/src/layouts/BaseLayout.astro';
-import rawBody from '/src/mirror/pages/destiny-technical-roadmap-update-august-2026.html?raw';
-const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
 const title = 'DESTINY technical roadmap update – August 2026';
 ---
 
 <BaseLayout title={title}>
-  <Fragment set:html={body} />
+<div class="gb-element-6dbfcdb6">
+<span class="gb-shape gb-shape-561389fe gb-shape--divider"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M1200 100H0V0l400 77.2L1200 0z"></path></svg></span>
+
+<div class="gb-element-62daaa9f">
+<h1 class="gb-text gb-text-f86dfdbd">DESTINY technical roadmap update &#8211; August 2026</h1>
+
+<p class="gb-text gb-text-f43f56c4">August 24, 2026</p>
+</div>
+</div>
+
+<p class="wp-block-paragraph"></p>
+
+	<div class="site grid-container container hfeed" id="page">
+				<div class="site-content" id="content">
+			
+	<div class="content-area" id="primary">
+		<div class="site-main-inner">
+			
+<article id="post-4196" class="post-4196 post type-post status-publish format-standard hentry category-news tag-technical-roadmap infinite-scroll-item" itemtype="https://schema.org/CreativeWork" itemscope>
+	<div class="inside-article">
+		
+		<div class="entry-content" itemprop="text">
+			
+<p class="wp-block-paragraph">Welcome to the first update to the DESTINY technical roadmap! Updates will be published twice a year on the <a href="/technical-roadmap/" data-type="page" data-id="2539">roadmap webpage</a>. Changes will be summarised in news items here and sent to our newsletter subscribers (subscribe to receive updates directly to your inbox.</p>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<h2 class="wp-block-heading">Ready to use 🌐</h2>
+
+<p class="wp-block-paragraph">Eight features across the DESTINY infrastructure are now at general availability.</p>
+
+<h3 class="wp-block-heading">Repository foundations</h3>
+
+<p class="wp-block-paragraph">The core building blocks for <a href="/open-data-system/" data-type="page" data-id="2561">multi-partner evidence repositories</a> are in place. These include a shared data model (core ontology) for consistent, interoperable data structures; integrated deduplication that automatically removes duplicate records on import; granular permissions so administrators can control who accesses what across different communities; and scalable enhancement storage that supports multiple communities without limiting experimentation. Together, these mean that new topic-specific or regional repositories can be set up on a solid, tested foundation.</p>
+
+<h3 class="wp-block-heading">Python SDK</h3>
+
+<p class="wp-block-paragraph">Tool developers and research teams can now build against the DESTINY repository infrastructure using a Python software development kit. </p>
+
+<h3 class="wp-block-heading">Data extraction evaluation (DEET)</h3>
+
+<p class="wp-block-paragraph"><a href="/data-extraction-evaluation-toolkit/" data-type="page" data-id="2563">DEET</a> is available as an open-source toolkit to support the extraction, classification and evaluation of data extraction pipelines using large language models (LLMs). It has been used to automate taxonomy extraction and evaluation and to classify documents (useful for screening or coding study themes).</p>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<h2 class="wp-block-heading">Now in beta</h2>
+
+<h3 class="wp-block-heading">Climate and health classifiers</h3>
+
+<p class="wp-block-paragraph">Three AI-assisted tools are in beta testing, focused on helping the repository identify and organise climate and health literature. A relevance classifier predicts whether a study is relevant to the climate and health domain; a taxonomy tagger suggests classification tags based on titles and abstracts; and a classification pipeline brings these together into a single automated workflow. All three are planned for release in September 2026. </p>
+
+<h3 class="wp-block-heading">LLM-assisted evaluation</h3>
+
+<p class="wp-block-paragraph">Another DEET capability in beta is the extraction and evaluation of relational multi-level data.</p>
+
+<h3 class="wp-block-heading">Vocabulary and mapping tools</h3>
+
+<p class="wp-block-paragraph">A vocabulary reader interface is now in beta, allowing users to view and give feedback on SKOS taxonomies. An agentic mapping interface – a natural-language system for navigating evidence maps and filtered search results – is also in beta, with a planned release in September 2027.</p>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<h2 class="wp-block-heading">Available to partners</h2>
+
+<p class="wp-block-paragraph">Several features are now available to consortium partners for testing and feedback.</p>
+
+<h3 class="wp-block-heading">Search and discovery</h3>
+
+<p class="wp-block-paragraph">Partners can search the repository using keyword and boolean queries, filter results dynamically using taxonomy tags, and view enriched reference records showing taxonomy tagging and extracted data. A search API and references API support programmatic access.</p>
+
+<h3 class="wp-block-heading">Data import and interoperability</h3>
+
+<p class="wp-block-paragraph">Partners can import search results from external databases, import data from EPPI-Reviewer aligned with supported taxonomies, and upload full texts not picked up by automated processes. An integrated full-text fetching process retrieves available full texts based on publisher access and user credentials. These features support the two-way exchange with existing evidence synthesis tools that is central to DESTINY&#8217;s open data approach.</p>
+
+<h3 class="wp-block-heading">Enrichment infrastructure</h3>
+
+<p class="wp-block-paragraph">A generic robots framework allows configurable automated processes to classify and enrich records in the repository. A robots API supports integration of new enrichment processes. Both are planned for wider release in December 2026.</p>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<h2 class="wp-block-heading">In development</h2>
+
+<h3 class="wp-block-heading">Agentic map builder</h3>
+
+<p class="wp-block-paragraph">A prototype tool that speeds up evidence gap mapping while keeping a human expert in control of every key decision. A user enters a research question in plain language, and automated agents generate search strings, propose screening criteria and sort included studies into a structured map – with the user reviewing and approving at each stage. The tool is in active development and has not yet been formally evaluated. </p>
+
+<h3 class="wp-block-heading">Geolocation and transferability</h3>
+
+<p class="wp-block-paragraph">Two new automated processes are in development: a geolocation robot that tags references with geographic information, and a transferability model and robot that assess whether evidence is relevant to policymakers in specific contexts (currently being developed for Cameroon).</p>
+
+<h3 class="wp-block-heading">Community administration interface</h3>
+
+<p class="wp-block-paragraph">An interface that will allow repository administrators to configure communities, taxonomies and automated processes. Planned for December 2026.</p>
+
+<h3 class="wp-block-heading">Deduplication toolkit</h3>
+
+<p class="wp-block-paragraph">A standalone Python library packaging the deduplication algorithm for use in other tools and workflows beyond the repository. </p>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<h2 class="wp-block-heading">Retired</h2>
+
+<h3 class="wp-block-heading">Demonstrator UI</h3>
+
+<p class="wp-block-paragraph">The initial demonstrator interface delivered in 2025 has been retired in favour of the newer user interface components described above.</p>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<h2 class="wp-block-heading">What&#8217;s next</h2>
+
+<p class="wp-block-paragraph">DESTINY is working with several partners and associated projects – including METIUS, Jacobs Foundation, GALENOS, What Works Climate Solutions, the HPV Living Evidence Partnership and work supported by the Education Endowment Foundation – towards three key deliverables:</p>
+
+<h3 class="wp-block-heading">Open data system</h3>
+
+<p class="wp-block-paragraph">A complete set of tools for collecting, storing, organising and sharing evidence data, including taxonomy development and introductory guidance materials. The system is designed so that other teams can use it to build their own topic-specific or regional repositories. Setting up new repositories will initially involve some manual processes and familiarity with the infrastructure and its underlying approach.</p>
+
+<h3 class="wp-block-heading">DESTINY climate and health repository</h3>
+
+<p class="wp-block-paragraph">The first version of the <a href="/destiny-repository/" data-type="page" data-id="5074">DESTINY living evidence map of the global climate and health literature</a>, offering the most comprehensive collection of scientific evidence on climate and health. Users will be able to search the collection, explore evidence maps and export data.</p>
+
+<h3 class="wp-block-heading">Data extraction evaluation toolkit</h3>
+
+<p class="wp-block-paragraph">A tool integrated into repository workflows for evaluating and testing AI-assisted evidence synthesis tasks, with introductory documentation for new users. The team will also report on progress in extracting relational multi-level data from a range of study designs.</p>
+
+<p class="wp-block-paragraph">For the full list of features and their current status, visit the <a href="/technical-roadmap/" data-type="page" data-id="2539">technical roadmap page</a>.</p>
+		</div>
+
+				<footer class="entry-meta" aria-label="Entry meta">
+			<span class="cat-links"><span class="gp-icon icon-categories"><svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"><path d="M0 112c0-26.51 21.49-48 48-48h110.014a48 48 0 0143.592 27.907l12.349 26.791A16 16 0 00228.486 128H464c26.51 0 48 21.49 48 48v224c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48V112z" /></svg></span><span class="screen-reader-text">Categories </span><a href="/news/" rel="category tag">News</a></span> <span class="tags-links"><span class="gp-icon icon-tags"><svg viewBox="0 0 512 512" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"><path d="M20 39.5c-8.836 0-16 7.163-16 16v176c0 4.243 1.686 8.313 4.687 11.314l224 224c6.248 6.248 16.378 6.248 22.626 0l176-176c6.244-6.244 6.25-16.364.013-22.615l-223.5-224A15.999 15.999 0 00196.5 39.5H20zm56 96c0-13.255 10.745-24 24-24s24 10.745 24 24-10.745 24-24 24-24-10.745-24-24z"/><path d="M259.515 43.015c4.686-4.687 12.284-4.687 16.97 0l228 228c4.686 4.686 4.686 12.284 0 16.97l-180 180c-4.686 4.687-12.284 4.687-16.97 0-4.686-4.686-4.686-12.284 0-16.97L479.029 279.5 259.515 59.985c-4.686-4.686-4.686-12.284 0-16.97z" /></svg></span><span class="screen-reader-text">Tags </span><a href="/news/" rel="tag">Technical roadmap</a></span> 		</footer>
+			</div>
+</article>
+		</div>
+	</div>
+
+	<div class="widget-area sidebar is-right-sidebar" id="right-sidebar">
+	<div class="inside-right-sidebar">
+		<aside id="block-2" class="widget inner-padding widget_block widget_search"></aside><aside id="block-3" class="widget inner-padding widget_block">
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h2 class="wp-block-heading">Recent</h2>
+
+<ul class="wp-block-latest-posts__list wp-block-latest-posts is-layout-flow wp-block-latest-posts-is-layout-flow"><li><a class="wp-block-latest-posts__post-title" href="/destiny-technical-roadmap-update-august-2026/">DESTINY technical roadmap update &#8211; August 2026</a></li>
+</ul></div></div>
+</aside><aside id="block-5" class="widget inner-padding widget_block">
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h2 class="wp-block-heading">Archives</h2>
+
+<ul class="wp-block-archives-list wp-block-archives">	<li><a href='../2026/08/index.html'>August 2026</a></li>
+</ul></div></div>
+</aside><aside id="block-6" class="widget inner-padding widget_block">
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<h2 class="wp-block-heading">Categories</h2>
+
+<ul class="wp-block-categories-list wp-block-categories-taxonomy-category wp-block-categories">	<li class="cat-item cat-item-8"><a href="/news/">News</a>
+</li>
+</ul></div></div>
+</aside>	</div>
+</div>
+
+	</div>
+</div>
 </BaseLayout>
+
+<style is:global>
+.gb-container .wp-block-image img{vertical-align:middle;}.gb-grid-wrapper .wp-block-image{margin-bottom:0;}.gb-highlight{background:none;}.gb-shape{line-height:0;}.gb-element-41937b45{background-color:var(--contrast-2);color:var(--base-3);margin-top:80px;overflow-x:hidden;overflow-y:hidden;position:relative}.gb-element-41937b45:before{background-image:url('https://sites.generatepress.com/search/wp-content/uploads/sites/82/abstract-shapes.svg');background-position:center top;background-repeat:no-repeat;background-size:cover;bottom:0;content:"";left:0;opacity:0.05;position:absolute;right:0;top:0;z-index:0}.gb-element-a72b6004{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);position:relative;padding:140px 30px 60px 30px}.gb-element-e97e86c5{column-gap:80px;display:flex;grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:1024px){.gb-element-e97e86c5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}@media (max-width:767px){.gb-element-e97e86c5{display:flex;flex-direction:column;grid-template-columns:1fr}}.gb-element-9fee0420{width:50%;padding:0px}@media (max-width:767px){.gb-element-9fee0420{width:100%}}.gb-element-05614864{width:50%;padding:0px}@media (max-width:767px){.gb-element-05614864{width:100%}}.gb-element-2d363bb5{display:flex;justify-content:space-between;margin-top:60px;border-top:1px solid var(--base-3);padding:60px 0px}@media (max-width:767px){.gb-element-2d363bb5{flex-direction:column}}.gb-element-eca50149{height:100%;padding:0px}@media (max-width:767px){.gb-element-eca50149{width:100%}}.gb-element-6dbfcdb6{background-color:var(--base-2);position:relative;text-align:center}.gb-element-62daaa9f{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);position:relative;padding:160px 30px 100px 30px}@media (max-width:767px){.gb-element-62daaa9f{padding-top:140px}}.gb-shape-16da0fd7{color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;top:0;transform:scale(1,-1)}.gb-shape-16da0fd7 svg{color:var(--base-3);fill:var(--base-3);height:40px;width:100%}@media (max-width:767px){.gb-shape-16da0fd7 svg{height:20px;width:100%}}.gb-shape-561389fe{bottom:0;color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;transform:scale(-1,1)}.gb-shape-561389fe svg{fill:currentColor;width:100%;height:50px;color:var(--base-3)}.gb-text-04c6b59e{color:var(--base-2)}.gb-text-89712c35{padding-right:100px}@media (max-width:1024px){.gb-text-89712c35{padding-right:0px}}.gb-text-c892051c{align-items:center;color:var(--base-3);display:inline-flex;font-weight:600;justify-content:center;margin-right:20px;margin-top:30px;text-align:center;text-decoration:none;border:3px solid var(--base-2);border-radius:2px;padding:10px 20px}.gb-text-c892051c:is(:hover,:focus){border-bottom-color:var(--accent-hover);border-left-color:var(--accent-hover);border-right-color:var(--accent-hover);border-top-color:var(--accent-hover);color:var(--accent-hover)}@media (max-width:767px){.gb-text-c892051c{margin-bottom:20px}}.gb-text-8f0eafec{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-8f0eafec:is(:hover,:focus){background-color:var(--accent-2);color:var(--base-3)}.gb-text-8f0eafec .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-5f654377{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-5f654377:is(:hover,:focus){background-color:var(--accent-2);color:var(--accent-hover)}.gb-text-5f654377 .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-162d4243{color:#ffffff;font-size:17px}.gb-text-f86dfdbd{text-align:left}.gb-text-f43f56c4{color:#1b1b42;font-size:16px;font-weight:600;letter-spacing:0.125em;line-height:1em;margin-bottom:0px;padding-right:7px;text-align:left;text-transform:uppercase}:root{--gb-container-width:1600px;}
+
+/* GeneratePress Site CSS */ .main-navigation a {
+	letter-spacing: 1px;
+}
+
+.featured-image img, .post-image img {
+	border-radius: 8px;
+}
+
+.drop-shadow {
+	box-shadow: 0px 0px 20px rgba(200, 200, 200, 0.2);
+}
+
+.round-top-corners img {
+	border-radius: 8px 8px 0px 0px;
+}
+
+/* For many page builder / block themes */
+.wp-block-navigation__submenu-container {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.wp-block-navigation__submenu-container > li:first-child > a {
+  border-radius: 6px 6px 0 0;
+}
+.wp-block-navigation__submenu-container > li:last-child > a {
+  border-radius: 0 0 6px 6px;
+}
+
+/* Fallback — catches most classic themes */
+nav .sub-menu,
+nav .children {
+  border-radius: 6px;
+  overflow: hidden;
+}
+nav .sub-menu > li:first-child > a,
+nav .children > li:first-child > a {
+  border-radius: 6px 6px 0 0;
+}
+nav .sub-menu > li:last-child > a,
+nav .children > li:last-child > a {
+  border-radius: 0 0 6px 6px;
+}
+
+.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a {
+	color: var(--accent);
+	border: 3px;
+	border-style: solid;
+	line-height: 36px;
+	border-radius: 2px;
+	margin-left: 20px;
+	transition: all 0.6s ease 0s;
+}
+
+.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a:hover {
+	color: var(--accent-hover);
+}
+
+.person-image {
+    background-image: url('/wp-content/uploads/2026/07/fallback.png');
+    background-size: 150%; /* increase this until the edges disappear */
+    background-position: center;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.shaped-circle {
+  border-radius: 50%;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+/* Rounded square */
+.shaped-rounded {
+  clip-path: inset(0 round 24px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Hexagon */
+.shaped-hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+
+.img-rounded {
+  border-radius: 8px;
+}
+
+
+.wp-block-image .wp-element-caption {
+  text-align: left;
+}
+
+
+.wp-block-image .wp-element-caption {
+  text-align: left;
+}
+
+
+.wp-block-gallery.has-nested-images.gallery-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 1rem;
+}
+
+.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
+  flex: 0 0 80%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
+    flex-basis: calc(33.333% - 0.67rem);
+  }
+}
+
+.site-footer a:hover,
+.site-footer a:focus,
+.site-footer a:hover *,
+.site-footer a:focus *,
+.gb-element-41937b45 a:hover,
+.gb-element-41937b45 a:focus,
+.gb-element-41937b45 a:hover *,
+.gb-element-41937b45 a:focus * {
+  color: #66D18F !important;
+}
+
+.gb-element-10003c9d figure a {
+  display: block;
+}
+
+.gb-element-10003c9d figure img {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.gb-element-10003c9d figure a:hover img,
+.gb-element-10003c9d figure a:focus img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+.gb-element-acec0f68 a:hover,
+.gb-element-acec0f68 a:focus,
+.gb-element-acec0f68 a:hover mark,
+.gb-element-acec0f68 a:focus mark,
+.gb-element-acec0f68 mark a:hover,
+.gb-element-acec0f68 mark a:focus {
+  color: #66D18F !important;
+}
+
+.gb-element-acec0f68 a,
+.gb-element-acec0f68 a mark {
+  transition: color .2s ease;
+}
+
+.gb-element-acec0f68 a:hover,
+.gb-element-acec0f68 a:focus,
+.gb-element-acec0f68 a:hover mark,
+.gb-element-acec0f68 a:focus mark,
+.gb-element-acec0f68 mark a:hover,
+.gb-element-acec0f68 mark a:focus {
+  color: #66D18F !important;
+}
+
+.gb-element-acec0f68 a,
+.gb-element-acec0f68 a mark {
+  transition: color .2s ease;
+}
+
+.gb-element-f38942c4 img,
+.gb-element-9a4cb2b3 img,
+.gb-element-d50722a8 img,
+.gb-element-505b92d6 img {
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.gb-element-f38942c4 img,
+.gb-element-9a4cb2b3 img,
+.gb-element-d50722a8 img,
+.gb-element-505b92d6 img {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.gb-element-f38942c4:hover img,
+.gb-element-9a4cb2b3:hover img,
+.gb-element-d50722a8:hover img,
+.gb-element-505b92d6:hover img,
+.gb-element-f38942c4:focus-within img,
+.gb-element-9a4cb2b3:focus-within img,
+.gb-element-d50722a8:focus-within img,
+.gb-element-505b92d6:focus-within img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+.wp-image-5823 {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+a:hover .wp-image-5823,
+a:focus .wp-image-5823 {
+  transform: scale(1.04);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+ /* End GeneratePress Site CSS */
+
+.wp-elements-1 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}.wp-container-core-group-is-layout-8c6908c7{flex-wrap:nowrap;justify-content:flex-end;}.wp-elements-2 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}
+</style>

@@ -1,10 +1,379 @@
 ---
 import BaseLayout from '/src/layouts/BaseLayout.astro';
-import rawBody from '/src/mirror/pages/open-data-standards.html?raw';
-const body = typeof rawBody === 'string' ? rawBody : (rawBody as { default: string }).default;
+import Prose from '/src/components/Prose.astro';
+import PeopleGrid from '/src/components/PeopleGrid.astro';
 const title = 'Open data standards';
 ---
 
 <BaseLayout title={title}>
-  <Fragment set:html={body} />
+<div class="gb-element-f0594603">
+<span class="gb-shape gb-shape-fab0093a gb-shape--divider"><svg preserveAspectRatio="none" viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg"><path d="M1200 100H0V0l400 77.2L1200 0z"></path></svg></span>
+
+<div class="gb-element-fe517c67">
+<h1 class="gb-text gb-text-9449d7f6">Open data standards</h1>
+</div>
+</div>
+
+  <div class="site grid-container container hfeed">
+    <Prose>
+
+			
+<div>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:70%">
+<h2 class="gb-text">What are open data standards?</h2>
+
+<p class="gb-text">Open data standards are ways of representing evidence data when it is stored and transmitted. They work as a shared language for evidence data, making it easier to share and reuse evidence across tools, repositories and research projects.</p>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="gb-text">Why evidence data needs a shared format</h2>
+
+<p class="wp-block-paragraph">Data from the same studies are extracted again and again. In Excel and CSV, every study can be flattened differently: Review A records one row per study, while Review B records one row per study arm. The same words can also mean different things to different people. One review&#8217;s codebook defines &#8216;reading attainment&#8217; as a standardised test at the end of the school year, while another defines it as any reading measure, including teacher ratings. The meaning becomes disconnected from the data itself.</p>
+</div>
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:30%">
+<div>
+<img width="1500" height="1499" class="gb-media-bde4c969 img-rounded" alt="Decorative element" title="8" src="/wp-content/uploads/2026/07/8.svg"/>
+</div>
+</div>
+</div>
+
+<h2 class="gb-text">What reuse requires</h2>
+
+<p class="wp-block-paragraph">Making evidence data reusable depends on three things:</p>
+
+<ul class="wp-block-list">
+<li>a published model that describes how evidence is structured;</li>
+
+<li>shared vocabularies, where terms are defined once and referenced by an identifier so that their meaning travels with the data; and</li>
+
+<li>open governance, developed in public with the people who use it.</li>
+</ul>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="gb-text">How our repository connects to existing tools</h2>
+
+<p class="wp-block-paragraph">Evidence can come in from tools such as EPPI-Reviewer, or as CSV or Excel files. It passes through a repository service, guided by a shared taxonomy, into a search and mapping interface, and from there reaches the user and their synthesis, either directly or via an Excel export.</p>
+
+<figure class="wp-block-image size-full is-resized"><img width="828" height="370" src="/wp-content/uploads/2026/12/repository_flow_diagram.svg" alt="Flowchart showing how the repository connects existing tools and evidence synthesis." class="wp-image-5197" style="aspect-ratio:2.2378901136027705;width:1099px;height:auto"/><figcaption class="wp-element-caption"><em>How the repository connects existing tools and evidence synthesis.</em></figcaption></figure>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="gb-text">A vocabulary for every repository</h2>
+
+<p class="wp-block-paragraph">Different repositories need different levels of structure. Each repository&#8217;s vocabulary declares the depth it records, from intervention type and population through to study design, outcomes and effect estimates.</p>
+
+<p class="wp-block-paragraph">Vocabulary concepts can include a definition, a scope note, alternative terms, a broader concept and a unique identifier.</p>
+
+<figure class="wp-block-image size-full is-resized"><img width="621" height="320" src="/wp-content/uploads/2026/12/literacy_concept_card.svg" alt="An example concept from the education vocabulary." class="wp-image-5196" style="aspect-ratio:1.9407168668815313;width:829px;height:auto"/><figcaption class="wp-element-caption"><em>An example concept from the education vocabulary.</em></figcaption></figure>
+
+<p class="wp-block-paragraph">These vocabularies can be read by subject experts and interest-holders and edited by reviewers and extractors using our Taxonomy Builder, without needing to understand the underlying ontology.</p>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="gb-text">The standards we build on</h2>
+
+<p class="wp-block-paragraph">Our core ontology builds on established open standards:</p>
+
+<table class="standards-table">
+  <thead>
+    <tr>
+      <th scope="col">Standard</th>
+      <th scope="col">Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>RDF</td><td>Data as linked statements</td></tr>
+    <tr><td>OWL 2</td><td>The model&#8217;s classes and relationships</td></tr>
+    <tr><td>SKOS</td><td>What concepts mean</td></tr>
+    <tr><td>SHACL</td><td>Rules that valid data must follow</td></tr>
+    <tr><td>JSON-LD</td><td>JSON that developers can use directly</td></tr>
+  </tbody>
+</table>
+
+<p class="wp-block-paragraph">We are also working towards alignment with related efforts, including HL7 FHIR Evidence, EBMonFHIR evidence resources and the Cochrane PICO ontology.</p>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="gb-text">Recording where evidence comes from</h2>
+
+<p class="wp-block-paragraph">Our model includes provenance data: the supporting text from which a value was extracted, who or what coded it, its status and, for results, where in the source document it was found.</p>
+
+<p class="wp-block-paragraph">This allows reviewers to check extracted values against their original source without having to repeat the extraction process.</p>
+
+<figure class="wp-block-image size-full is-resized"><img width="904" height="340" src="/wp-content/uploads/2026/12/outcome_effect_cards.svg" alt="Illustrative examples of provenance data for an outcome and an effect estimate." class="wp-image-5194" style="aspect-ratio:2.658899765614229;width:1267px;height:auto"/><figcaption class="wp-element-caption"><em>Illustrative examples of provenance data for an outcome and an effect estimate.</em></figcaption></figure>
+
+<p class="wp-block-paragraph">The model also distinguishes between data that have been coded, are not applicable, are not reported in the source or have not yet been coded.</p>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="gb-text">Where we are now</h2>
+
+<p class="wp-block-paragraph">The first version of the model was built in April 2026 to represent data in the community on the open data platform.</p>
+
+<p class="wp-block-paragraph">At the <a href="/events/open-data-format-hackathon/">DESTINY hackathon</a> in Cape Town in September 2026, the consortium tested the model across education, health and climate evidence, and used the findings to revise it further: moving its centre from findings to observations, making study arms a first-class part of the model, adding a class for adjustments and allowing more detail in context such as population, setting and time.</p>
+
+<p class="wp-block-paragraph">The resulting pre-release version of the model has been published, though it is not yet in production. From here, it will continue to be shaped by feedback from the community and by real-world use, starting with the working group launched at the Cochrane Colloquium.</p>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="gb-text">Our approach</h2>
+
+<p class="wp-block-paragraph">We apply FAIR principles (findable, accessible, interoperable, and reusable), use existing standards wherever possible, make flexible choices rather than waiting for a perfect solution, and align our decisions with the needs of the people who will use the model.</p>
+
+<p class="wp-block-paragraph">Open data standards let different tools and teams share evidence-synthesis data without starting again. DESTINY&#8217;s standards are designed to work with established tools such as EPPI-Reviewer, Covidence, Rayyan and RevMan, and with <a href="https://www.evidencesic.org/use-open-data-system" target="_blank" rel="noopener">ESIC&#8217;s open data system</a>, so data curated once can be reused many times.</p>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="wp-block-heading">Publications</h2>
+
+<p class="wp-block-paragraph">Coming soon</p>
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h2 class="wp-block-heading">People</h2>
+
+<h3 class="wp-block-heading">Lead</h3>
+
+<!-- TODO: set the correct Airtable tag for this people grid -->
+<PeopleGrid tag="Data4Repo" />
+
+<div style="height:50px" aria-hidden="true" class="wp-block-spacer"></div>
+
+<h3 class="wp-block-heading">Team</h3>
+
+<!-- TODO: set the correct Airtable tag for this people grid -->
+<PeopleGrid tag="Agentic" />
+</div>
+    </Prose>
+  </div>
 </BaseLayout>
+
+<style is:global>
+.gb-container .wp-block-image img{vertical-align:middle;}.gb-grid-wrapper .wp-block-image{margin-bottom:0;}.gb-highlight{background:none;}.gb-shape{line-height:0;}.gb-element-023068d6{background-color:#f0f2f5;height:97%;text-align:left;border-radius:8px;margin:5px;padding:20px 5px}@media (max-width:767px){.gb-element-023068d6{margin-left:5px;margin-right:5px;padding-left:10px;padding-right:10px}}.gb-element-2719bf71{background-color:#f0f2f5;height:97%;text-align:left;border-radius:8px;margin:5px;padding:20px 5px}@media (max-width:767px){.gb-element-2719bf71{margin-left:5px;margin-right:5px;padding-left:10px;padding-right:10px}}.gb-element-41937b45{background-color:var(--contrast-2);color:var(--base-3);margin-top:80px;overflow-x:hidden;overflow-y:hidden;position:relative}.gb-element-41937b45:before{background-image:url('https://sites.generatepress.com/search/wp-content/uploads/sites/82/abstract-shapes.svg');background-position:center top;background-repeat:no-repeat;background-size:cover;bottom:0;content:"";left:0;opacity:0.05;position:absolute;right:0;top:0;z-index:0}.gb-element-a72b6004{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);position:relative;padding:140px 30px 60px 30px}.gb-element-e97e86c5{column-gap:80px;display:flex;grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:1024px){.gb-element-e97e86c5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}@media (max-width:767px){.gb-element-e97e86c5{display:flex;flex-direction:column;grid-template-columns:1fr}}.gb-element-9fee0420{width:50%;padding:0px}@media (max-width:767px){.gb-element-9fee0420{width:100%}}.gb-element-05614864{width:50%;padding:0px}@media (max-width:767px){.gb-element-05614864{width:100%}}.gb-element-2d363bb5{display:flex;justify-content:space-between;margin-top:60px;border-top:1px solid var(--base-3);padding:60px 0px}@media (max-width:767px){.gb-element-2d363bb5{flex-direction:column}}.gb-element-eca50149{height:100%;padding:0px}@media (max-width:767px){.gb-element-eca50149{width:100%}}.gb-element-f0594603{background-color:var(--base-2);position:relative}.gb-element-fe517c67{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width);padding:160px 30px 100px 30px}@media (max-width:767px){.gb-element-fe517c67{padding-top:140px}}.gb-text-7623d251{align-items:center;font-size:20px;margin-bottom:5px;text-align:center}.gb-text-fd87f65a{font-size:18px;margin-bottom:5px;text-align:center}.gb-text-b389e5ca{font-size:16px;margin-bottom:3px;text-align:center}.gb-text-6bcc24ac{align-items:center;font-size:20px;margin-bottom:5px;text-align:center}.gb-text-9d53137b{font-size:18px;margin-bottom:5px;text-align:center}.gb-text-eabf5a04{font-size:16px;margin-bottom:3px;text-align:center}.gb-text-04c6b59e{color:var(--base-2)}.gb-text-89712c35{padding-right:100px}@media (max-width:1024px){.gb-text-89712c35{padding-right:0px}}.gb-text-c892051c{align-items:center;color:var(--base-3);display:inline-flex;font-weight:600;justify-content:center;margin-right:20px;margin-top:30px;text-align:center;text-decoration:none;border:3px solid var(--base-2);border-radius:2px;padding:10px 20px}.gb-text-c892051c:is(:hover,:focus){border-bottom-color:var(--accent-hover);border-left-color:var(--accent-hover);border-right-color:var(--accent-hover);border-top-color:var(--accent-hover);color:var(--accent-hover)}@media (max-width:767px){.gb-text-c892051c{margin-bottom:20px}}.gb-text-8f0eafec{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-8f0eafec:is(:hover,:focus){background-color:var(--accent-2);color:var(--base-3)}.gb-text-8f0eafec .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-5f654377{align-items:center;color:var(--base-3);display:inline-flex;font-size:32px;justify-content:center;margin-right:20px;text-align:right;text-decoration:none;border:2px solid #f2f5fa;border-radius:50px;padding:6px}.gb-text-5f654377:is(:hover,:focus){background-color:var(--accent-2);color:var(--accent-hover)}.gb-text-5f654377 .gb-shape svg{color:var(--base-3);height:0.8em;width:0.8em}.gb-text-162d4243{color:#ffffff;font-size:17px}.gb-text-9449d7f6{margin-bottom:0px}.gb-media-bde4c969{height:400px;max-width:100%;object-fit:cover}.gb-media-1bea7d25{height:150px;max-width:100%;object-fit:cover;width:150px}.gb-media-bbbb5a1a{height:150px;max-width:100%;object-fit:cover;width:150px}@media (max-width:767px){.gb-query-9c81c705{grid-template-columns:1fr}}@media (max-width:767px){.gb-query-77f82d07{grid-template-columns:1fr}}.gb-looper-5b19a8cc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1024px){.gb-looper-5b19a8cc{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:767px){.gb-looper-5b19a8cc{grid-template-columns:1fr;padding-left:0px;padding-right:0px}}.gb-looper-91ca8ca6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}@media (max-width:1024px){.gb-looper-91ca8ca6{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:767px){.gb-looper-91ca8ca6{grid-template-columns:1fr;padding-left:0px;padding-right:0px}}.gb-shape-16da0fd7{color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;top:0;transform:scale(1,-1)}.gb-shape-16da0fd7 svg{color:var(--base-3);fill:var(--base-3);height:40px;width:100%}@media (max-width:767px){.gb-shape-16da0fd7 svg{height:20px;width:100%}}.gb-shape-fab0093a{bottom:0;color:#000000;left:0;overflow-x:hidden;overflow-y:hidden;pointer-events:none;position:absolute;right:0;transform:scale(-1,1)}.gb-shape-fab0093a svg{fill:currentColor;width:100%;height:50px;color:var(--base-3)}:root{--gb-container-width:1600px;}
+
+/* GeneratePress Site CSS */ .main-navigation a {
+	letter-spacing: 1px;
+}
+
+.featured-image img, .post-image img {
+	border-radius: 8px;
+}
+
+.drop-shadow {
+	box-shadow: 0px 0px 20px rgba(200, 200, 200, 0.2);
+}
+
+.round-top-corners img {
+	border-radius: 8px 8px 0px 0px;
+}
+
+/* For many page builder / block themes */
+.wp-block-navigation__submenu-container {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.wp-block-navigation__submenu-container > li:first-child > a {
+  border-radius: 6px 6px 0 0;
+}
+.wp-block-navigation__submenu-container > li:last-child > a {
+  border-radius: 0 0 6px 6px;
+}
+
+/* Fallback — catches most classic themes */
+nav .sub-menu,
+nav .children {
+  border-radius: 6px;
+  overflow: hidden;
+}
+nav .sub-menu > li:first-child > a,
+nav .children > li:first-child > a {
+  border-radius: 6px 6px 0 0;
+}
+nav .sub-menu > li:last-child > a,
+nav .children > li:last-child > a {
+  border-radius: 0 0 6px 6px;
+}
+
+.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a {
+	color: var(--accent);
+	border: 3px;
+	border-style: solid;
+	line-height: 36px;
+	border-radius: 2px;
+	margin-left: 20px;
+	transition: all 0.6s ease 0s;
+}
+
+.main-navigation:not(.slideout-navigation) .main-nav li.nav-button a:hover {
+	color: var(--accent-hover);
+}
+
+.person-image {
+    background-image: url('/wp-content/uploads/2026/07/fallback.png');
+    background-size: 150%; /* increase this until the edges disappear */
+    background-position: center;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.shaped-circle {
+  border-radius: 50%;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+/* Rounded square */
+.shaped-rounded {
+  clip-path: inset(0 round 24px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Hexagon */
+.shaped-hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+
+.img-rounded {
+  border-radius: 8px;
+}
+
+
+.wp-block-image .wp-element-caption {
+  text-align: left;
+}
+
+
+.wp-block-image .wp-element-caption {
+  text-align: left;
+}
+
+
+.wp-block-gallery.has-nested-images.gallery-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 1rem;
+}
+
+.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
+  flex: 0 0 80%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .wp-block-gallery.has-nested-images.gallery-carousel figure.wp-block-image:not(#individual-image) {
+    flex-basis: calc(33.333% - 0.67rem);
+  }
+}
+
+.site-footer a:hover,
+.site-footer a:focus,
+.site-footer a:hover *,
+.site-footer a:focus *,
+.gb-element-41937b45 a:hover,
+.gb-element-41937b45 a:focus,
+.gb-element-41937b45 a:hover *,
+.gb-element-41937b45 a:focus * {
+  color: #66D18F !important;
+}
+
+.gb-element-10003c9d figure a {
+  display: block;
+}
+
+.gb-element-10003c9d figure img {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.gb-element-10003c9d figure a:hover img,
+.gb-element-10003c9d figure a:focus img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+.gb-element-acec0f68 a:hover,
+.gb-element-acec0f68 a:focus,
+.gb-element-acec0f68 a:hover mark,
+.gb-element-acec0f68 a:focus mark,
+.gb-element-acec0f68 mark a:hover,
+.gb-element-acec0f68 mark a:focus {
+  color: #66D18F !important;
+}
+
+.gb-element-acec0f68 a,
+.gb-element-acec0f68 a mark {
+  transition: color .2s ease;
+}
+
+.gb-element-acec0f68 a:hover,
+.gb-element-acec0f68 a:focus,
+.gb-element-acec0f68 a:hover mark,
+.gb-element-acec0f68 a:focus mark,
+.gb-element-acec0f68 mark a:hover,
+.gb-element-acec0f68 mark a:focus {
+  color: #66D18F !important;
+}
+
+.gb-element-acec0f68 a,
+.gb-element-acec0f68 a mark {
+  transition: color .2s ease;
+}
+
+.gb-element-f38942c4 img,
+.gb-element-9a4cb2b3 img,
+.gb-element-d50722a8 img,
+.gb-element-505b92d6 img {
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.gb-element-f38942c4 img,
+.gb-element-9a4cb2b3 img,
+.gb-element-d50722a8 img,
+.gb-element-505b92d6 img {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.gb-element-f38942c4:hover img,
+.gb-element-9a4cb2b3:hover img,
+.gb-element-d50722a8:hover img,
+.gb-element-505b92d6:hover img,
+.gb-element-f38942c4:focus-within img,
+.gb-element-9a4cb2b3:focus-within img,
+.gb-element-d50722a8:focus-within img,
+.gb-element-505b92d6:focus-within img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+.wp-image-5823 {
+  transition: transform .25s ease, filter .25s ease;
+}
+
+a:hover .wp-image-5823,
+a:focus .wp-image-5823 {
+  transform: scale(1.04);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .18));
+}
+
+ /* End GeneratePress Site CSS */
+
+.wp-container-core-columns-is-layout-8f761849{flex-wrap:nowrap;}.wp-container-core-group-is-layout-40f500c5{flex-direction:column;align-items:center;justify-content:flex-start;}.wp-elements-1 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}.wp-container-core-group-is-layout-8c6908c7{flex-wrap:nowrap;justify-content:flex-end;}.wp-elements-2 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--base-2);}
+</style>
